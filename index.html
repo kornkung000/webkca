@@ -1,0 +1,4371 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สำนักงาน สอบบัญชี KCA | บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด (KCA Audit Office)</title>
+  <meta name="description" content="บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด (สำนักงาน สอบบัญชี KCA) ให้บริการตรวจสอบบัญชีตามมาตรฐานการสอบบัญชี (TSA) การตรวจสอบพิเศษ ที่ปรึกษาด้านบัญชีและภาษีอากร และที่ปรึกษาด้านการบริหารจัดการ ด้วยประสบการณ์ตั้งแต่ปี พ.ศ. 2539">
+  <meta name="theme-color" content="#16233F">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233F'/%3E%3Crect x='10' y='12' width='44' height='20' rx='3' fill='%23FFFFFF'/%3E%3Ctext x='32' y='27' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='800' fill='%2316233F'%3EKCA%3C/text%3E%3Crect x='10' y='34' width='44' height='18' rx='3' fill='%23ECAC33'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='sans-serif' font-size='8.5' font-weight='800' fill='%2316233F'%3EAUDIT%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE SYSTEM
+       ========================================================================== */
+    :root {
+      --kca-navy-950: #0D162B;
+      --kca-navy-900: #16233F;
+      --kca-navy-800: #1F3259;
+      --kca-navy-700: #294375;
+
+      --kca-gold-500: #ECAC33;
+      --kca-gold-600: #C88A18;
+      --kca-gold-400: #F3C15D;
+      --kca-gold-soft: #FDF7E9;
+      --kca-gold-gradient: linear-gradient(135deg, #F6CE72 0%, #ECAC33 55%, #C88A18 100%);
+
+      --white: #FFFFFF;
+      --slate-50: #F7F8FB;
+      --slate-100: #EEF1F7;
+
+      --ink-primary: #16233F;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --hairline: rgba(22, 35, 63, 0.10);
+      --hairline-strong: rgba(22, 35, 63, 0.18);
+      --hairline-dark: rgba(255, 255, 255, 0.14);
+
+      --radius-xl: 20px;
+      --radius-lg: 15px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 12px 34px -14px rgba(13, 22, 43, 0.12);
+      --shadow-float: 0 22px 54px -16px rgba(13, 22, 43, 0.22);
+      --shadow-gold: 0 14px 32px -10px rgba(236, 172, 51, 0.42);
+      --shadow-gold-card: 0 20px 44px -14px rgba(236, 172, 51, 0.24), 0 10px 26px -12px rgba(22, 35, 63, 0.10);
+
+      --font-display: 'Prompt', 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      --font-latin: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body.modal-open,
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--ink-primary);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--kca-gold-500);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .section {
+      padding-block: 88px;
+      position: relative;
+    }
+
+    .surface-white {
+      background-color: var(--white);
+    }
+
+    .surface-slate {
+      background-color: var(--slate-50);
+    }
+
+    .surface-cream {
+      background-color: var(--kca-gold-soft);
+    }
+
+    .surface-navy {
+      background: linear-gradient(155deg, var(--kca-navy-950) 0%, var(--kca-navy-900) 62%, #1C2E54 100%);
+      color: var(--white);
+    }
+
+    .text-gold-accent {
+      color: var(--kca-gold-500);
+      padding-block: 0.06em;
+      display: inline-block;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-latin);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--kca-gold-600);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--kca-gold-500);
+      flex-shrink: 0;
+    }
+
+    .surface-navy .eyebrow {
+      color: var(--kca-gold-400);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .section-header-copy {
+      max-width: 700px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+      font-weight: 700;
+    }
+
+    .surface-navy .section-title {
+      color: var(--white);
+    }
+
+    .section-desc {
+      margin-top: 12px;
+      font-size: 1.01rem;
+      color: var(--ink-secondary);
+    }
+
+    .surface-navy .section-desc {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.94rem;
+      line-height: 1.3;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--kca-gold-gradient);
+      color: var(--kca-navy-950);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px -10px rgba(236, 172, 51, 0.56);
+    }
+
+    .btn-navy {
+      background: var(--kca-navy-900);
+      color: var(--white);
+      border: 1px solid var(--kca-navy-900);
+    }
+
+    .btn-navy:hover {
+      background: var(--kca-navy-800);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--kca-gold-500);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-dark {
+      background: var(--white);
+      color: var(--kca-navy-900);
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--kca-gold-500);
+      color: var(--kca-gold-600);
+      transform: translateY(-2px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.68s var(--ease-out), transform 0.68s var(--ease-out);
+      transition-delay: var(--stagger, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       2. STICKY CORPORATE HEADER
+       ========================================================================== */
+    .kca-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--hairline);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: box-shadow 0.28s var(--ease-out);
+    }
+
+    .kca-header.is-scrolled {
+      box-shadow: 0 12px 32px -16px rgba(13, 22, 43, 0.22);
+    }
+
+    .kca-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    .kca-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .kca-crest-svg {
+      width: 96px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .kca-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .kca-brand-en {
+      font-family: var(--font-latin);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--kca-navy-900);
+    }
+
+    .kca-brand-th {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .kca-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .kca-nav-link {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--kca-navy-900);
+      padding-block: 6px;
+      white-space: nowrap;
+      transition: color 0.22s ease;
+    }
+
+    .kca-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--kca-gold-500);
+      transform: scaleX(0);
+      transition: transform 0.24s var(--ease-out);
+    }
+
+    .kca-nav-link:hover,
+    .kca-nav-link.is-active {
+      color: var(--kca-gold-600);
+    }
+
+    .kca-nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .kca-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--slate-50);
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-latin);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.is-active {
+      background: var(--kca-navy-900);
+      color: var(--kca-gold-400);
+    }
+
+    .sibling-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--kca-navy-900);
+      background: var(--slate-50);
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .sibling-link:hover {
+      border-color: var(--kca-gold-500);
+      color: var(--kca-gold-600);
+    }
+
+    .header-cta {
+      padding: 9px 16px;
+      font-size: 0.84rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--slate-50);
+      color: var(--kca-navy-900);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 1080;
+      background: rgba(13, 22, 43, 0.97);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 24px 34px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.28s var(--ease-out), visibility 0.28s, transform 0.28s var(--ease-out);
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .mobile-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .mobile-nav-list {
+      display: grid;
+      gap: 4px;
+      margin-block: 18px;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 4px;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-nav-link span:last-child {
+      color: var(--kca-gold-500);
+    }
+
+    .mobile-drawer-footer {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mobile-quick-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       3. ARCHITECTURAL HERO + 4 OVERLAPPING SERVICE CARDS
+       ========================================================================== */
+    .hero-wrap {
+      position: relative;
+    }
+
+    .hero-banner {
+      position: relative;
+      min-height: 540px;
+      padding: 76px 0 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(236, 172, 51, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(41, 67, 117, 0.35) 0%, transparent 52%),
+        linear-gradient(145deg, #0D162B 0%, #16233F 58%, #223763 100%);
+      overflow: hidden;
+    }
+
+    .hero-blueprint-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+
+    .constellation-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .hero-panel-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin-inline: auto;
+    }
+
+    .hero-translucent-panel {
+      position: relative;
+      padding: 44px 48px 38px;
+      border-radius: 18px;
+      background: rgba(22, 35, 63, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 4px solid var(--kca-gold-500);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 32px 68px -20px rgba(7, 12, 24, 0.72);
+      text-align: center;
+      color: var(--white);
+    }
+
+    .hero-heritage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(236, 172, 51, 0.15);
+      border: 1px solid rgba(236, 172, 51, 0.45);
+      color: var(--kca-gold-400);
+      font-family: var(--font-latin);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+
+    .hero-slide {
+      display: none;
+    }
+
+    .hero-slide.is-active {
+      display: block;
+      animation: fadeSlide 0.42s var(--ease-out);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.2vw, 3.15rem);
+      font-weight: 800;
+      color: var(--kca-gold-500);
+      line-height: 1.26;
+      padding-block: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.3vw, 1.09rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 670px;
+      margin-inline: auto;
+      margin-bottom: 26px;
+      line-height: 1.8;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-slider-controls {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-slide-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .hero-slide-nav-btn:hover {
+      border-color: var(--kca-gold-500);
+      color: var(--kca-gold-400);
+    }
+
+    .hero-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      transition: all 0.24s ease;
+    }
+
+    .hero-dot.is-active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--kca-gold-500);
+    }
+
+    /* 4 Overlapping Floating Service Cards */
+    .hero-floating-strip {
+      position: relative;
+      z-index: 4;
+      margin-top: -64px;
+      padding-bottom: 24px;
+    }
+
+    .floating-services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .hero-service-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-float);
+      transition: transform 0.28s var(--ease-out), border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+    }
+
+    .hero-service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--kca-gold-500);
+      box-shadow: var(--shadow-gold-card);
+    }
+
+    .hero-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--kca-gold-soft);
+      border: 1px solid rgba(236, 172, 51, 0.35);
+      color: var(--kca-gold-600);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .hero-service-card:hover .hero-card-icon {
+      background: var(--kca-navy-900);
+      border-color: var(--kca-navy-900);
+      color: var(--kca-gold-400);
+    }
+
+    .hero-card-en {
+      font-family: var(--font-latin);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--kca-gold-600);
+      margin-bottom: 4px;
+    }
+
+    .hero-service-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-service-card p {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .hero-card-more {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--kca-navy-900);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-service-card:hover .hero-card-more {
+      color: var(--kca-gold-600);
+    }
+
+    /* ==========================================================================
+       4. ABOUT KCA & 5 ETHICAL PILLARS
+       ========================================================================== */
+    .about-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 52px;
+    }
+
+    .registry-facts-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .registry-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--slate-50);
+      border: 1px solid var(--hairline);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--kca-navy-900);
+    }
+
+    .registry-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--kca-gold-500);
+    }
+
+    .highlights-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .highlight-cell {
+      padding: 30px 26px;
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      transition: background 0.24s ease;
+    }
+
+    .highlight-cell:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .highlight-cell:nth-child(n+3) {
+      border-bottom: 0;
+    }
+
+    .highlight-cell:hover {
+      background: var(--kca-gold-soft);
+    }
+
+    .highlight-val {
+      font-family: var(--font-latin);
+      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+      font-weight: 800;
+      color: var(--kca-navy-900);
+      line-height: 1.15;
+    }
+
+    .highlight-val span {
+      color: var(--kca-gold-500);
+    }
+
+    .highlight-title {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--kca-navy-900);
+    }
+
+    .highlight-sub {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .ethics-5-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ethic-pillar {
+      padding: 22px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--slate-50);
+      border: 1px solid var(--hairline);
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease;
+    }
+
+    .ethic-pillar:hover {
+      transform: translateY(-3px);
+      border-color: var(--kca-gold-500);
+    }
+
+    .ethic-num {
+      font-family: var(--font-latin);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--kca-gold-600);
+      margin-bottom: 8px;
+    }
+
+    .ethic-pillar h3 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .ethic-pillar p {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       5. INTERACTIVE TABBED AUDIT SERVICES (GOLD PILL TABS)
+       ========================================================================== */
+    .service-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--kca-gold-500);
+      margin-bottom: 32px;
+    }
+
+    .service-tab-btn {
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      border: 1px solid var(--hairline-strong);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--kca-navy-900);
+      transition: all 0.24s var(--ease-out);
+    }
+
+    .service-tab-btn:hover {
+      border-color: var(--kca-gold-500);
+      color: var(--kca-gold-600);
+    }
+
+    .service-tab-btn.is-active {
+      background: var(--kca-gold-500);
+      border-color: var(--kca-gold-500);
+      color: var(--kca-navy-950);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .service-tab-panel {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--hairline);
+      padding: 36px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+
+    .tab-std-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--kca-navy-900);
+      color: var(--kca-gold-400);
+      font-family: var(--font-latin);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .tab-panel-title {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .tab-panel-desc {
+      max-width: 720px;
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+    }
+
+    .tab-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .tab-box {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--slate-50);
+      border: 1px solid var(--hairline);
+    }
+
+    .tab-box h4 {
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+      color: var(--kca-navy-900);
+    }
+
+    .tab-checklist {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tab-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .tab-check-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--kca-gold-soft);
+      border: 1px solid rgba(236, 172, 51, 0.55);
+      color: var(--kca-gold-600);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       6. CLIENT ENTITIES & 8 INDUSTRY SECTORS
+       ========================================================================== */
+    .entity-badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .entity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--kca-navy-900);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .entity-badge span {
+      color: var(--kca-gold-400);
+    }
+
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .sector-card {
+      padding: 24px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sector-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--kca-gold-500);
+      box-shadow: var(--shadow-gold-card);
+    }
+
+    .sector-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--kca-gold-soft);
+      color: var(--kca-gold-600);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .sector-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .sector-card p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       7. INTERACTIVE CPA AUDIT FEE & ENGAGEMENT ESTIMATOR
+       ========================================================================== */
+    .estimator-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .estimator-controls {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--hairline);
+      padding: 34px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .est-group-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      margin-bottom: 12px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--kca-navy-900);
+    }
+
+    .est-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--kca-gold-soft);
+      border: 1px solid rgba(236, 172, 51, 0.45);
+      color: var(--kca-gold-600);
+      font-family: var(--font-latin);
+      font-size: 0.76rem;
+      margin-right: 8px;
+    }
+
+    .est-entity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .est-entity-btn {
+      text-align: left;
+      padding: 14px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      background: var(--slate-50);
+      transition: all 0.22s ease;
+    }
+
+    .est-entity-btn strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--kca-navy-900);
+      margin-bottom: 3px;
+    }
+
+    .est-entity-btn span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .est-entity-btn.is-selected {
+      background: var(--white);
+      border-color: var(--kca-gold-500);
+      box-shadow: 0 0 0 3px rgba(236, 172, 51, 0.2);
+    }
+
+    .est-rev-badge {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--kca-navy-900);
+      color: var(--kca-gold-400);
+      font-family: var(--font-latin);
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .est-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--kca-gold-500) 0%, var(--kca-navy-900) 100%);
+      outline: none;
+      margin-block: 8px 14px;
+    }
+
+    .est-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--kca-gold-500);
+      box-shadow: 0 4px 12px rgba(22, 35, 63, 0.28);
+      cursor: pointer;
+    }
+
+    .est-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--kca-gold-500);
+      box-shadow: 0 4px 12px rgba(22, 35, 63, 0.28);
+      cursor: pointer;
+    }
+
+    .est-rev-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .est-chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--slate-50);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .est-chip.is-selected {
+      background: var(--kca-gold-soft);
+      border-color: var(--kca-gold-500);
+      color: var(--kca-navy-900);
+    }
+
+    .est-addons-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .est-addon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--slate-50);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .est-addon-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .est-addon-btn.is-selected {
+      background: var(--white);
+      border-color: var(--kca-gold-500);
+      color: var(--kca-navy-900);
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(236, 172, 51, 0.2);
+    }
+
+    .est-addon-btn.is-selected .est-addon-check {
+      background: var(--kca-gold-500);
+      border-color: var(--kca-gold-500);
+      color: var(--kca-navy-950);
+    }
+
+    .estimator-summary {
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      background: linear-gradient(155deg, var(--kca-navy-950) 0%, var(--kca-navy-900) 65%, #1E3259 100%);
+      border: 1px solid rgba(236, 172, 51, 0.5);
+      color: var(--white);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .est-tier-pill {
+      display: inline-flex;
+      width: fit-content;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(236, 172, 51, 0.16);
+      border: 1px solid rgba(236, 172, 51, 0.45);
+      color: var(--kca-gold-400);
+      font-family: var(--font-latin);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .est-price-output {
+      margin-top: 6px;
+      font-family: var(--font-latin);
+      font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--kca-gold-400);
+      line-height: 1.25;
+      transition: opacity 0.2s ease;
+    }
+
+    .est-price-unit {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.84);
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .est-includes-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline-dark);
+      flex: 1;
+    }
+
+    .est-includes-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .est-includes-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.5;
+    }
+
+    .est-check-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(236, 172, 51, 0.2);
+      color: var(--kca-gold-400);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .est-disclaimer {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       8. 5-STEP AUDIT METHODOLOGY + GOLD TSQM QUALITY BANNER
+       ========================================================================== */
+    .methodology-5-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 54px;
+    }
+
+    .method-card {
+      padding: 24px 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .method-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--kca-gold-500);
+    }
+
+    .method-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--kca-gold-500);
+      color: var(--kca-navy-950);
+      font-family: var(--font-latin);
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .method-card h3 {
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .method-card p {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.76);
+      line-height: 1.6;
+    }
+
+    /* Signature Gold Quality Banner */
+    .tsqm-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--kca-gold-soft);
+      border: 1px solid rgba(236, 172, 51, 0.45);
+      box-shadow: var(--shadow-float);
+    }
+
+    .tsqm-gold-side {
+      min-width: 0;
+      padding: 38px 40px;
+      background: linear-gradient(135deg, #F4C458 0%, #ECAC33 100%);
+      color: var(--kca-navy-950);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .tsqm-gold-side h3 {
+      font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+      color: var(--kca-navy-950);
+    }
+
+    .tsqm-gold-side p {
+      font-size: 0.95rem;
+      color: rgba(13, 22, 43, 0.88);
+      line-height: 1.7;
+    }
+
+    .tsqm-visual-side {
+      min-width: 0;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--kca-gold-soft);
+    }
+
+    .tsqm-guide-cover {
+      width: 100%;
+      max-width: 270px;
+      padding: 28px 24px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, var(--kca-navy-950) 0%, var(--kca-navy-900) 70%, #243B6B 100%);
+      border-left: 6px solid var(--kca-gold-500);
+      color: var(--white);
+      box-shadow: 0 24px 44px -14px rgba(13, 22, 43, 0.48);
+    }
+
+    .tsqm-guide-cover small {
+      display: block;
+      font-family: var(--font-latin);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--kca-gold-400);
+      margin-bottom: 12px;
+    }
+
+    .tsqm-guide-cover strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.38;
+      margin-bottom: 18px;
+    }
+
+    .tsqm-guide-meta {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    /* ==========================================================================
+       9. AUDIT INSIGHTS & PARTNER KD–KCA LIVE UPDATES
+       ========================================================================== */
+    .insights-hub-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .articles-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .article-card {
+      min-width: 0;
+      padding: 24px 26px;
+      border-radius: var(--radius-xl);
+      background: var(--slate-50);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-3px);
+      background: var(--white);
+      border-color: var(--kca-gold-500);
+      box-shadow: var(--shadow-gold-card);
+    }
+
+    .article-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .article-tag {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--kca-navy-900);
+      color: var(--kca-gold-400);
+      font-family: var(--font-latin);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .article-read-time {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .article-card h3 {
+      font-size: 1.12rem;
+    }
+
+    .article-card p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .article-open-btn {
+      width: fit-content;
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--kca-gold-600);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .partner-live-box {
+      min-width: 0;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(155deg, var(--kca-navy-950) 0%, var(--kca-navy-900) 100%);
+      border: 1px solid rgba(236, 172, 51, 0.42);
+      box-shadow: var(--shadow-float);
+      color: var(--white);
+    }
+
+    .partner-live-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 20px 10px;
+    }
+
+    .partner-live-head small {
+      display: block;
+      font-family: var(--font-latin);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--kca-gold-400);
+    }
+
+    .partner-live-head strong {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: var(--white);
+    }
+
+    .live-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-latin);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+    }
+
+    .partner-fb-frame {
+      margin: 10px 16px 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .partner-fb-frame iframe {
+      width: 100%;
+      height: 470px;
+      border: 0;
+      display: block;
+    }
+
+    .partner-live-foot {
+      padding: 0 18px 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       10. CONTACT CTA BANNER, CONSULTATION FORM & MAP
+       ========================================================================== */
+    .contact-cta-banner {
+      border-radius: var(--radius-xl);
+      padding: 34px 38px;
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .contact-cta-banner h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      margin-bottom: 6px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-form-card {
+      min-width: 0;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-form-card.is-highlighted {
+      border-color: var(--kca-gold-500);
+      box-shadow: 0 0 0 6px rgba(236, 172, 51, 0.25), var(--shadow-card);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field--full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--kca-navy-900);
+    }
+
+    .form-control {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--slate-50);
+      color: var(--kca-navy-900);
+      font-size: 0.94rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--kca-gold-500);
+      box-shadow: 0 0 0 3px rgba(236, 172, 51, 0.2);
+    }
+
+    textarea.form-control {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-error {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      font-size: 0.86rem;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    .form-confirmation {
+      display: none;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--kca-gold-soft);
+      border: 1px solid rgba(236, 172, 51, 0.55);
+    }
+
+    .form-confirmation.is-visible {
+      display: block;
+    }
+
+    .form-confirm-summary {
+      margin-block: 12px 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      font-size: 0.86rem;
+      white-space: pre-line;
+      color: var(--ink-secondary);
+    }
+
+    .contact-navy-panel {
+      min-width: 0;
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      background: linear-gradient(155deg, var(--kca-navy-950) 0%, var(--kca-navy-900) 100%);
+      border: 1px solid rgba(236, 172, 51, 0.35);
+      color: var(--white);
+      box-shadow: var(--shadow-float);
+      display: grid;
+      gap: 20px;
+    }
+
+    .contact-info-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .contact-info-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .contact-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(236, 172, 51, 0.14);
+      border: 1px solid rgba(236, 172, 51, 0.45);
+      color: var(--kca-gold-400);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-info-text {
+      min-width: 0;
+    }
+
+    .contact-info-text small {
+      display: block;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.66);
+    }
+
+    .contact-info-text strong,
+    .contact-info-text a {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .map-frame-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 210px;
+      border: 0;
+      display: block;
+    }
+
+    /* ==========================================================================
+       11. FOOTER, FLOATING WIDGET & ACCESSIBLE MODALS
+       ========================================================================== */
+    .kca-footer {
+      background: var(--kca-navy-950);
+      color: rgba(255, 255, 255, 0.78);
+      padding-block: 56px 30px;
+      border-top: 3px solid var(--kca-gold-500);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr 0.95fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .footer-gold-lockup {
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .footer-gold-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--kca-gold-500);
+      line-height: 1.15;
+    }
+
+    .footer-gold-sub {
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(236, 172, 51, 0.45);
+      font-family: var(--font-latin);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 9px;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.74);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--kca-gold-400);
+    }
+
+    .footer-compliance-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(236, 172, 51, 0.35);
+      font-size: 0.78rem;
+      color: var(--kca-gold-400);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Floating Contact Widget & Square Back-to-Top */
+    .floating-widget {
+      position: fixed;
+      right: 78px;
+      bottom: 22px;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .floating-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px) scale(0.96);
+      transition: all 0.24s var(--ease-out);
+    }
+
+    .floating-widget.is-open .floating-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .floating-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      color: var(--kca-navy-900);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-float);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .floating-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--kca-gold-gradient);
+      color: var(--kca-navy-950);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+    }
+
+    .back-top-square {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 940;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--kca-navy-900);
+      border: 1px solid rgba(236, 172, 51, 0.55);
+      color: var(--kca-gold-400);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-float);
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .back-top-square:hover {
+      background: var(--kca-gold-500);
+      color: var(--kca-navy-950);
+      transform: translateY(-2px);
+    }
+
+    /* Modals */
+    .kca-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(13, 22, 43, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .kca-modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .kca-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: 0 32px 72px -18px rgba(13, 22, 43, 0.55);
+      border-top: 4px solid var(--kca-gold-500);
+    }
+
+    .kca-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 20px;
+    }
+
+    .modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--slate-50);
+      border: 1px solid var(--hairline-strong);
+      color: var(--kca-navy-900);
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .checklist-progress-bar {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--slate-100);
+      overflow: hidden;
+      margin-block: 8px 18px;
+    }
+
+    .checklist-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--kca-gold-gradient);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-items-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--slate-50);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+    }
+
+    .checklist-row input {
+      margin-top: 4px;
+      accent-color: var(--kca-navy-900);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 1300;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--kca-navy-900);
+      color: var(--kca-gold-400);
+      border: 1px solid rgba(236, 172, 51, 0.5);
+      box-shadow: var(--shadow-float);
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .kca-nav,
+      .kca-header-actions .sibling-link,
+      .kca-header-actions .header-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .floating-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ethics-5-grid,
+      .methodology-5-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sectors-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-banner {
+        padding: 56px 0 64px;
+        min-height: 460px;
+      }
+
+      .hero-floating-strip {
+        margin-top: 24px;
+      }
+
+      .about-split,
+      .estimator-layout,
+      .tsqm-banner,
+      .insights-hub-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .section {
+        padding-block: 68px;
+      }
+
+      .container {
+        padding-inline: 18px;
+      }
+
+      .kca-header-inner {
+        min-height: 64px;
+        gap: 8px;
+      }
+
+      .kca-brand {
+        gap: 8px;
+        flex: 1;
+      }
+
+      .kca-crest-svg {
+        width: 70px;
+        height: 32px;
+      }
+
+      .kca-brand-en {
+        font-size: 0.7rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .kca-brand-th {
+        font-size: 0.67rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .lang-btn {
+        padding: 3px 8px;
+        font-size: 0.7rem;
+      }
+
+      .nav-toggle {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+      }
+
+      .btn {
+        white-space: normal;
+        text-align: center;
+        max-width: 100%;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 30px;
+      }
+
+      .hero-translucent-panel {
+        padding: 30px 20px 26px;
+      }
+
+      .floating-services-grid,
+      .highlights-2x2,
+      .ethics-5-grid,
+      .tab-columns,
+      .sectors-grid,
+      .est-entity-grid,
+      .methodology-5-grid,
+      .form-grid,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .highlight-cell {
+        border-right: 0;
+        border-bottom: 1px solid var(--hairline);
+        padding: 22px 20px;
+      }
+
+      .highlight-cell:last-child {
+        border-bottom: 0;
+      }
+
+      .service-tab-panel,
+      .estimator-controls,
+      .estimator-summary,
+      .tsqm-gold-side,
+      .contact-cta-banner,
+      .contact-form-card,
+      .contact-navy-panel,
+      .kca-modal {
+        padding: 22px 18px;
+      }
+
+      .partner-fb-frame {
+        margin: 10px 10px 14px;
+      }
+
+      .floating-widget {
+        right: 68px;
+        bottom: 14px;
+      }
+
+      .back-top-square {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY CORPORATE HEADER
+       ======================================================================== -->
+  <header id="kca-header" class="kca-header" role="banner">
+    <div class="container kca-header-inner">
+      <a href="#home" class="kca-brand" aria-label="สำนักงาน สอบบัญชี KCA หน้าแรก">
+        <!-- KCA Two-Tier Institutional Crest (Honoring classic CPA firm badge design) -->
+        <svg class="kca-crest-svg" viewBox="0 0 180 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="176" height="40" rx="5" fill="#FFFFFF" stroke="#16233F" stroke-width="2.5"/>
+          <text x="90" y="31" text-anchor="middle" font-family="Prompt, Plus Jakarta Sans, sans-serif" font-size="25" font-weight="800" letter-spacing="4" fill="#16233F">KCA</text>
+          <rect x="2" y="45" width="176" height="35" rx="5" fill="#16233F"/>
+          <text x="90" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" letter-spacing="4.2" fill="#ECAC33">AUDITING</text>
+        </svg>
+        <div class="kca-brand-text">
+          <span class="kca-brand-en">KCA AUDIT OFFICE</span>
+          <span class="kca-brand-th" data-i18n="brandSubtitle">สำนักงาน สอบบัญชี KCA</span>
+        </div>
+      </a>
+
+      <nav aria-label="เมนูหลัก">
+        <ul class="kca-nav">
+          <li><a href="#home" class="kca-nav-link is-active" data-nav="home" data-i18n="navHome">หน้าแรก</a></li>
+          <li><a href="#about" class="kca-nav-link" data-nav="about" data-i18n="navAbout">เกี่ยวกับ KCA</a></li>
+          <li><a href="#services" class="kca-nav-link" data-nav="services" data-i18n="navServices">บริการสอบบัญชี</a></li>
+          <li><a href="#sectors" class="kca-nav-link" data-nav="sectors" data-i18n="navSectors">กลุ่มธุรกิจ</a></li>
+          <li><a href="#quality" class="kca-nav-link" data-nav="quality" data-i18n="navQuality">มาตรฐานคุณภาพ</a></li>
+          <li><a href="#contact" class="kca-nav-link" data-nav="contact" data-i18n="navContact">ติดต่อเรา</a></li>
+        </ul>
+      </nav>
+
+      <div class="kca-header-actions">
+        <div class="lang-switch" id="lang-toggle" role="group" aria-label="เลือกภาษา / Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang="th" aria-pressed="true">TH</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="https://kornkung000.github.io/kd-accounting-office/" target="_blank" rel="noopener noreferrer" class="sibling-link" data-i18n="navPartnerKD">สำนักงานบัญชี KD ↗</a>
+        <a href="#estimator" class="btn btn-gold header-cta" data-i18n="navCta">ประเมินค่าสอบบัญชี →</a>
+        <button type="button" class="nav-toggle" id="mobile-menu-open" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <div class="kca-brand">
+        <svg class="kca-crest-svg" style="width:78px;height:36px;" viewBox="0 0 180 82" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="176" height="40" rx="5" fill="#FFFFFF"/>
+          <text x="90" y="31" text-anchor="middle" font-family="Prompt, Plus Jakarta Sans, sans-serif" font-size="25" font-weight="800" letter-spacing="4" fill="#16233F">KCA</text>
+          <rect x="2" y="45" width="176" height="35" rx="5" fill="#ECAC33"/>
+          <text x="90" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" letter-spacing="4.2" fill="#16233F">AUDITING</text>
+        </svg>
+        <div class="kca-brand-text">
+          <span class="kca-brand-en" style="color:#FFFFFF;">KCA AUDIT OFFICE</span>
+          <span class="kca-brand-th" style="color:#F3C15D;" data-i18n="brandSubtitle">สำนักงาน สอบบัญชี KCA</span>
+        </div>
+      </div>
+      <button type="button" class="mobile-close" id="mobile-menu-close" aria-label="ปิดเมนูนำทาง">✕</button>
+    </div>
+
+    <ul class="mobile-nav-list">
+      <li><a href="#home" class="mobile-nav-link"><span data-i18n="navHome">หน้าแรก</span><span>→</span></a></li>
+      <li><a href="#about" class="mobile-nav-link"><span data-i18n="navAbout">เกี่ยวกับ KCA</span><span>→</span></a></li>
+      <li><a href="#services" class="mobile-nav-link"><span data-i18n="navServices">บริการสอบบัญชี</span><span>→</span></a></li>
+      <li><a href="#sectors" class="mobile-nav-link"><span data-i18n="navSectors">กลุ่มธุรกิจ</span><span>→</span></a></li>
+      <li><a href="#estimator" class="mobile-nav-link"><span data-i18n="navEstimator">ประเมินค่าสอบบัญชี</span><span>→</span></a></li>
+      <li><a href="#quality" class="mobile-nav-link"><span data-i18n="navQuality">มาตรฐานคุณภาพ</span><span>→</span></a></li>
+      <li><a href="#contact" class="mobile-nav-link"><span data-i18n="navContact">ติดต่อเรา</span><span>→</span></a></li>
+    </ul>
+
+    <div class="mobile-drawer-footer">
+      <div class="mobile-quick-row">
+        <a href="tel:0952490739" class="btn btn-outline-light">095-249-0739</a>
+        <a href="https://kornkung000.github.io/kd-accounting-office/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light" data-i18n="navPartnerKD">สำนักงานบัญชี KD ↗</a>
+      </div>
+      <a href="#estimator" class="btn btn-gold mobile-cta-link" data-i18n="navCta">ประเมินค่าสอบบัญชี →</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========================================================================
+         SECTION 1: HERO BANNER + 4 OVERLAPPING FLOATING SERVICE CARDS
+         ======================================================================== -->
+    <section id="home" class="hero-wrap">
+      <div class="hero-banner">
+        <div class="hero-blueprint-grid" aria-hidden="true"></div>
+        <canvas id="kca-hero-canvas" class="constellation-canvas" aria-hidden="true"></canvas>
+
+        <div class="container">
+          <div class="hero-panel-shell">
+            <div class="hero-translucent-panel" id="hero-slider-box">
+              <div class="hero-heritage-pill">
+                <span data-i18n="heroBadge">KCA AUDIT &amp; ASSURANCE · จดทะเบียนนิติบุคคลตั้งแต่ พ.ศ. 2539</span>
+              </div>
+
+              <!-- Slide 1 -->
+              <div class="hero-slide is-active" data-slide="0">
+                <h1 class="hero-title" data-i18n="heroTitle1">สำนักงาน สอบบัญชี KCA</h1>
+                <p class="hero-subtitle" data-i18n="heroSub1">
+                  บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด ให้บริการตรวจสอบงบการเงินตามมาตรฐานการสอบบัญชี (TSA) ภายใต้กฎหมายไทยที่สอดคล้องกับมาตรฐานสากล (ISA) ด้วยความเป็นอิสระ เที่ยงธรรม และจรรยาบรรณแห่งวิชาชีพ
+                </p>
+                <div class="hero-ctas">
+                  <a href="#estimator" class="btn btn-gold" data-i18n="heroCtaPrimary">ประเมินค่าธรรมเนียมสอบบัญชี →</a>
+                  <a href="#services" class="btn btn-outline-light" data-i18n="heroCtaSecondary">ขอบเขตบริการสอบบัญชี</a>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="hero-slide" data-slide="1">
+                <h1 class="hero-title" data-i18n="heroTitle2">ความเชื่อมั่นทางการเงิน<br>ที่ตรวจสอบได้</h1>
+                <p class="hero-subtitle" data-i18n="heroSub2">
+                  ด้วยประสบการณ์ตั้งแต่ปี พ.ศ. 2539 สำนักงาน สอบบัญชี KCA ให้บริการคุณภาพระดับมาตรฐานวิชาชีพแก่บริษัทจำกัด ห้างหุ้นส่วนจำกัด องค์กรไม่แสวงหากำไร และนิติบุคคลทุกขนาด พร้อมบูรณาการความร่วมมืออย่างเป็นระบบกับพันธมิตรด้านงานบัญชี
+                </p>
+                <div class="hero-ctas">
+                  <a href="#quality" class="btn btn-gold" data-i18n="heroCtaQuality">มาตรฐานคุณภาพ TSQM →</a>
+                  <a href="#contact" class="btn btn-outline-light" data-i18n="heroCtaContact">ติดต่อทีมผู้สอบบัญชี</a>
+                </div>
+              </div>
+
+              <div class="hero-slider-controls">
+                <button type="button" class="hero-slide-nav-btn" id="hero-prev" aria-label="สไลด์ก่อนหน้า">‹</button>
+                <div class="hero-dots" role="tablist" aria-label="เลือกสไลด์">
+                  <button type="button" class="hero-dot is-active" data-slide-to="0" aria-label="สไลด์ที่ 1"></button>
+                  <button type="button" class="hero-dot" data-slide-to="1" aria-label="สไลด์ที่ 2"></button>
+                </div>
+                <button type="button" class="hero-slide-nav-btn" id="hero-next" aria-label="สไลด์ถัดไป">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Overlapping White Floating Cards -->
+      <div class="hero-floating-strip">
+        <div class="container">
+          <div class="floating-services-grid">
+            <button type="button" class="hero-service-card reveal" data-jump-service="audit">
+              <span class="hero-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </span>
+              <span class="hero-card-en">STATUTORY AUDIT</span>
+              <h3 data-i18n="card1Title">บริการตรวจสอบบัญชี</h3>
+              <p data-i18n="card1Desc">ตรวจสอบและรับรองงบการเงินประจำปีโดยผู้สอบบัญชีรับอนุญาต (CPA) ตามมาตรฐาน TSA</p>
+              <span class="hero-card-more" data-i18n="cardMore">ดูรายละเอียด →</span>
+            </button>
+
+            <button type="button" class="hero-service-card reveal" style="--stagger: 70ms;" data-jump-service="special">
+              <span class="hero-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <path d="M11 8v6M8 11h6"/>
+                </svg>
+              </span>
+              <span class="hero-card-en">SPECIAL AUDIT</span>
+              <h3 data-i18n="card2Title">บริการตรวจสอบพิเศษ</h3>
+              <p data-i18n="card2Desc">Due Diligence ตรวจสอบตามวิธีการที่ตกลงร่วมกัน ตรวจนับสินค้าคงเหลือและทำลายสินค้า</p>
+              <span class="hero-card-more" data-i18n="cardMore">ดูรายละเอียด →</span>
+            </button>
+
+            <button type="button" class="hero-service-card reveal" style="--stagger: 140ms;" data-jump-service="tax">
+              <span class="hero-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2"/>
+                  <line x1="8" y1="7" x2="16" y2="7"/>
+                  <line x1="8" y1="11" x2="16" y2="11"/>
+                  <line x1="8" y1="15" x2="12" y2="15"/>
+                </svg>
+              </span>
+              <span class="hero-card-en">ACCOUNTING &amp; TAX</span>
+              <h3 data-i18n="card3Title">ที่ปรึกษาด้านบัญชีและภาษี</h3>
+              <p data-i18n="card3Desc">ให้คำปรึกษาการปฏิบัติตามมาตรฐาน TFRS for NPAEs และโครงสร้างภาษีตามประมวลรัษฎากร</p>
+              <span class="hero-card-more" data-i18n="cardMore">ดูรายละเอียด →</span>
+            </button>
+
+            <button type="button" class="hero-service-card reveal" style="--stagger: 210ms;" data-jump-service="consulting">
+              <span class="hero-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"/>
+                  <line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </span>
+              <span class="hero-card-en">MANAGEMENT CONSULTING</span>
+              <h3 data-i18n="card4Title">ที่ปรึกษาด้านการบริหารจัดการ</h3>
+              <p data-i18n="card4Desc">วางระบบควบคุมภายในและแก้ปัญหาด้านการบริหารงานบัญชี–การเงินเพื่อความยั่งยืนขององค์กร</p>
+              <span class="hero-card-more" data-i18n="cardMore">ดูรายละเอียด →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 2: ABOUT KCA & 5 ETHICAL PILLARS
+         ======================================================================== -->
+    <section id="about" class="section surface-white">
+      <div class="container">
+        <div class="about-split">
+          <div class="reveal">
+            <span class="eyebrow">ABOUT KCA AUDIT OFFICE</span>
+            <h2 class="section-title" data-i18n="aboutTitle">องค์กรวิชาชีพด้านการสอบบัญชีและที่ปรึกษา<br>ที่ดำเนินงานมากว่า 30 ปี</h2>
+            <p class="section-desc" data-i18n="aboutDesc1">
+              <strong>บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด</strong> (<strong>สำนักงาน สอบบัญชี KCA</strong>) จดทะเบียนจัดตั้งเป็นนิติบุคคลเมื่อวันที่ <strong>11 มกราคม พ.ศ. 2539</strong> เลขทะเบียนนิติบุคคล <strong>0105539004701</strong> ทุนจดทะเบียน <strong>1,000,000 บาท</strong> เพื่อให้บริการตรวจสอบงบการเงิน วางระบบควบคุมภายใน และให้คำปรึกษาด้านบัญชีและภาษีอากรตามหลักวิชาชีพ
+            </p>
+            <p class="section-desc" data-i18n="aboutDesc2">
+              การปฏิบัติงานสอบบัญชีของ KCA ยึดถือความเป็นอิสระและความเที่ยงธรรมตามข้อบังคับจรรยาบรรณของผู้ประกอบวิชาชีพบัญชี (สภาวิชาชีพบัญชีในพระบรมราชูปถัมภ์) พร้อมประสานงานร่วมกับพันธมิตรด้านการจัดทำบัญชี <strong>สำนักงานบัญชี เคดี แอ็คเคาน์ติ้ง</strong> อย่างมีธรรมาภิบาลและแบ่งแยกหน้าที่ความรับผิดชอบชัดเจน
+            </p>
+
+            <div class="registry-facts-row">
+              <span class="registry-pill"><span class="registry-dot" aria-hidden="true"></span>เลขทะเบียน 0105539004701</span>
+              <span class="registry-pill"><span class="registry-dot" aria-hidden="true"></span>จดทะเบียน 11 ม.ค. 2539</span>
+              <span class="registry-pill"><span class="registry-dot" aria-hidden="true"></span>ทุนจดทะเบียน 1,000,000 บาท</span>
+            </div>
+          </div>
+
+          <div class="highlights-2x2 reveal" style="--stagger: 100ms;">
+            <div class="highlight-cell">
+              <div class="highlight-val">30<span>+ ปี</span></div>
+              <div class="highlight-title" data-i18n="stat1Title">ความต่อเนื่องตั้งแต่ พ.ศ. 2539</div>
+              <p class="highlight-sub" data-i18n="stat1Sub">สั่งสมประสบการณ์งานสอบบัญชีและที่ปรึกษาองค์กรหลากหลายอุตสาหกรรม</p>
+            </div>
+
+            <div class="highlight-cell">
+              <div class="highlight-val">TSA <span>/ ISA</span></div>
+              <div class="highlight-title" data-i18n="stat2Title">มาตรฐานการสอบบัญชีสากล</div>
+              <p class="highlight-sub" data-i18n="stat2Sub">วางแผนและรวบรวมหลักฐานการสอบบัญชีอย่างเป็นระบบ</p>
+            </div>
+
+            <div class="highlight-cell">
+              <div class="highlight-val">TSQM<span> 1</span></div>
+              <div class="highlight-title" data-i18n="stat3Title">ระบบบริหารคุณภาพงานสอบบัญชี</div>
+              <p class="highlight-sub" data-i18n="stat3Sub">ควบคุมคุณภาพกระดาษทำการและการสอบทานรายงานผู้สอบบัญชี</p>
+            </div>
+
+            <div class="highlight-cell">
+              <div class="highlight-val">DBD <span>e-Filing</span></div>
+              <div class="highlight-title" data-i18n="stat4Title">พร้อมนำส่งงบการเงินอิเล็กทรอนิกส์</div>
+              <p class="highlight-sub" data-i18n="stat4Sub">ประสานงานผู้ทำบัญชีเพื่อส่งงบการเงินประจำปีตรงตามกำหนดเวลา</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ethics-5-grid">
+          <div class="ethic-pillar reveal">
+            <div class="ethic-num">01 · INDEPENDENCE</div>
+            <h3 data-i18n="ethic1Title">ความเป็นอิสระ</h3>
+            <p data-i18n="ethic1Desc">ปฏิบัติงานตรวจสอบอย่างเป็นอิสระทั้งในข้อเท็จจริงและจิตใจ ปราศจากการแทรกแซง</p>
+          </div>
+          <div class="ethic-pillar reveal" style="--stagger: 60ms;">
+            <div class="ethic-num">02 · INTEGRITY</div>
+            <h3 data-i18n="ethic2Title">ความซื่อสัตย์เที่ยงธรรม</h3>
+            <p data-i18n="ethic2Desc">แสดงความเห็นต่องบการเงินบนพื้นฐานของหลักฐานที่เพียงพอและเหมาะสม</p>
+          </div>
+          <div class="ethic-pillar reveal" style="--stagger: 120ms;">
+            <div class="ethic-num">03 · COMPETENCE</div>
+            <h3 data-i18n="ethic3Title">ความรู้ความสามารถ</h3>
+            <p data-i18n="ethic3Desc">พัฒนาความรู้ด้านมาตรฐานการรายงานทางการเงินและกฎหมายภาษีอากรอย่างต่อเนื่อง</p>
+          </div>
+          <div class="ethic-pillar reveal" style="--stagger: 180ms;">
+            <div class="ethic-num">04 · CONFIDENTIALITY</div>
+            <h3 data-i18n="ethic4Title">การรักษาความลับ</h3>
+            <p data-i18n="ethic4Desc">คุ้มครองข้อมูลทางการเงินและเอกสารสำคัญของกิจการลูกค้าภายใต้จรรยาบรรณวิชาชีพ</p>
+          </div>
+          <div class="ethic-pillar reveal" style="--stagger: 240ms;">
+            <div class="ethic-num">05 · QUALITY</div>
+            <h3 data-i18n="ethic5Title">การบริหารคุณภาพ TSQM</h3>
+            <p data-i18n="ethic5Desc">จัดให้มีกระบวนการสอบทานกระดาษทำการและควบคุมคุณภาพทุกระดับขั้น</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 3: INTERACTIVE TABBED AUDIT SERVICES
+         ======================================================================== -->
+    <section id="services" class="section surface-slate">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <span class="eyebrow">AUDIT &amp; ASSURANCE SERVICES</span>
+            <h2 class="section-title" data-i18n="servicesTitle">บริการวิชาชีพสอบบัญชีและที่ปรึกษา</h2>
+            <p class="section-desc" data-i18n="servicesDesc">
+              เลือกหมวดหมู่บริการเพื่อศึกษาขอบเขตการปฏิบัติงาน มาตรฐานอ้างอิง และเอกสารส่งมอบสำคัญในแต่ละประเภทงาน
+            </p>
+          </div>
+          <a href="#estimator" class="btn btn-navy" data-i18n="servicesCta">ประเมินค่าธรรมเนียม →</a>
+        </div>
+
+        <div class="service-tabs-bar reveal" role="tablist" aria-label="หมวดหมู่บริการของสำนักงาน สอบบัญชี KCA">
+          <button type="button" class="service-tab-btn is-active" role="tab" aria-selected="true" data-service-tab="audit" data-i18n="card1Title">บริการตรวจสอบบัญชี</button>
+          <button type="button" class="service-tab-btn" role="tab" aria-selected="false" data-service-tab="special" data-i18n="card2Title">บริการตรวจสอบพิเศษ</button>
+          <button type="button" class="service-tab-btn" role="tab" aria-selected="false" data-service-tab="tax" data-i18n="card3Title">ที่ปรึกษาด้านบัญชีและภาษี</button>
+          <button type="button" class="service-tab-btn" role="tab" aria-selected="false" data-service-tab="consulting" data-i18n="card4Title">ที่ปรึกษาด้านการบริหารจัดการ</button>
+        </div>
+
+        <div class="service-tab-panel reveal" id="service-tab-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 4: CLIENT ENTITIES & 8 INDUSTRY SECTORS
+         ======================================================================== -->
+    <section id="sectors" class="section surface-white">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <span class="eyebrow">CLIENTS &amp; INDUSTRY SECTORS</span>
+            <h2 class="section-title" data-i18n="sectorsTitle">ประเภทนิติบุคคลและกลุ่มอุตสาหกรรมที่ให้บริการ</h2>
+            <p class="section-desc" data-i18n="sectorsDesc">
+              สำนักงาน สอบบัญชี KCA เข้าใจความซับซ้อนเฉพาะทางของรายการค้า โครงสร้างต้นทุน และข้อกำหนดทางภาษีในหลากหลายภาคธุรกิจ
+            </p>
+          </div>
+        </div>
+
+        <div class="entity-badges-wrap reveal">
+          <span class="entity-badge"><span>✓</span> <b data-i18n="ent1">บริษัทจำกัด (บจก.)</b></span>
+          <span class="entity-badge"><span>✓</span> <b data-i18n="ent2">ห้างหุ้นส่วนจำกัด (หจก.)</b></span>
+          <span class="entity-badge"><span>✓</span> <b data-i18n="ent3">นิติบุคคลร่วมทุนต่างชาติ</b></span>
+          <span class="entity-badge"><span>✓</span> <b data-i18n="ent4">มูลนิธิและสมาคม</b></span>
+          <span class="entity-badge"><span>✓</span> <b data-i18n="ent5">นิติบุคคลอาคารชุด / หมู่บ้านจัดสรร</b></span>
+          <span class="entity-badge"><span>✓</span> <b data-i18n="ent6">กิจการที่ได้รับส่งเสริมการลงทุน (BOI)</b></span>
+        </div>
+
+        <div class="sectors-grid">
+          <div class="sector-card reveal">
+            <div class="sector-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 20h20M4 20V10l6 4V10l6 4V4h4v16"/></svg>
+            </div>
+            <h3 data-i18n="sec1Title">อุตสาหกรรมการผลิต</h3>
+            <p data-i18n="sec1Desc">ตรวจสอบบัญชีต้นทุนการผลิต การปันส่วนโสหุ้ย และสังเกตการณ์ตรวจนับสินค้าคงเหลือ</p>
+          </div>
+
+          <div class="sector-card reveal" style="--stagger: 50ms;">
+            <div class="sector-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <h3 data-i18n="sec2Title">พาณิชยกรรม ค้าส่ง–ปลีก</h3>
+            <p data-i18n="sec2Desc">สอบทานระบบคลังสินค้า การรับรู้รายได้จากการขาย และรายการนำเข้า–ส่งออก</p>
+          </div>
+
+          <div class="sector-card reveal" style="--stagger: 100ms;">
+            <div class="sector-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            </div>
+            <h3 data-i18n="sec3Title">ธุรกิจบริการและวิชาชีพ</h3>
+            <p data-i18n="sec3Desc">ตรวจสอบการรับรู้รายได้ตามเกณฑ์คงค้าง สัญญาบริการ และภาษีเงินได้หัก ณ ที่จ่าย</p>
+          </div>
+
+          <div class="sector-card reveal" style="--stagger: 150ms;">
+            <div class="sector-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+            </div>
+            <h3 data-i18n="sec4Title">รับเหมาก่อสร้าง</h3>
+            <p data-i18n="sec4Desc">ตรวจสอบต้นทุนโครงการ การรับรู้รายได้ตามขั้นความสำเร็จ และเงินประกันผลงาน</p>
+          </div>
+
+          <div class="sector-card reveal">
+            <div class="sector-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3 data-i18n="sec5Title">พัฒนาอสังหาริมทรัพย์</h3>
+            <p data-i18n="sec5Desc">ตรวจสอบการโอนกรรมสิทธิ์ ค่าใช้จ่ายรอตัดบัญชี เงินมัดจำ และภาษีธุรกิจเฉพาะ</p>
+          </div>
+
+          <div class="sector-card reveal" style="--stagger: 50ms;">
+            <div class="sector-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3 data-i18n="sec6Title">สุขภาพและคลินิกการแพทย์</h3>
+            <p data-i18n="sec6Desc">ตรวจสอบสต็อกเวชภัณฑ์ ค่าธรรมเนียมแพทย์ และสิทธิประโยชน์ยกเว้นภาษีมูลค่าเพิ่ม</p>
+          </div>
+
+          <div class="sector-card reveal" style="--stagger: 100ms;">
+            <div class="sector-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M10 10h4M10 14h4"/></svg>
+            </div>
+            <h3 data-i18n="sec7Title">โรงแรมและการท่องเที่ยว</h3>
+            <p data-i18n="sec7Desc">ตรวจสอบรายได้ห้องพัก การรับชำระผ่านตัวแทน OTA และรายการทรัพย์สินถาวร</p>
+          </div>
+
+          <div class="sector-card reveal" style="--stagger: 150ms;">
+            <div class="sector-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3 data-i18n="sec8Title">ขนส่งและโลจิสติกส์</h3>
+            <p data-i18n="sec8Desc">ตรวจสอบรายได้ค่าขนส่งระหว่างประเทศ ค่าระวาง ค่าเสื่อมราคายานพาหนะ และหัก ณ ที่จ่าย</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 5: INTERACTIVE CPA AUDIT FEE & ENGAGEMENT ESTIMATOR
+         ======================================================================== -->
+    <section id="estimator" class="section surface-cream">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <span class="eyebrow">AUDIT FEE ESTIMATOR</span>
+            <h2 class="section-title" data-i18n="estTitle">ประเมินค่าธรรมเนียมสอบบัญชีประจำปีเบื้องต้น</h2>
+            <p class="section-desc" data-i18n="estDesc">
+              เลือกรูปแบบนิติบุคคล ระดับรายได้รวมต่อปี และขอบเขตความซับซ้อนของรายการ เพื่อดูช่วงค่าธรรมเนียมสอบบัญชีประจำปีโดยประมาณ
+            </p>
+          </div>
+          <a href="#contact" class="btn btn-navy" data-i18n="estRequestFormal">ขอใบเสนอราคางานสอบบัญชี →</a>
+        </div>
+
+        <div class="estimator-layout">
+          <div class="estimator-controls reveal">
+            <!-- Step 1: Entity Type -->
+            <div>
+              <div class="est-group-label">
+                <span><span class="est-step-badge">1</span><span data-i18n="estStep1">ประเภทนิติบุคคล</span></span>
+              </div>
+              <div class="est-entity-grid" role="group" aria-label="ประเภทนิติบุคคล">
+                <button type="button" class="est-entity-btn" data-entity="lp" aria-pressed="false">
+                  <strong data-i18n="estEntLp">ห้างหุ้นส่วนจำกัด (หจก.)</strong>
+                  <span data-i18n="estEntLpSub">งบการเงินตามเกณฑ์กฎหมาย</span>
+                </button>
+                <button type="button" class="est-entity-btn is-selected" data-entity="company" aria-pressed="true">
+                  <strong data-i18n="estEntCo">บริษัทจำกัด (บจก.)</strong>
+                  <span data-i18n="estEntCoSub">ตรวจสอบและรับรองงบโดย CPA</span>
+                </button>
+                <button type="button" class="est-entity-btn" data-entity="npo" aria-pressed="false">
+                  <strong data-i18n="estEntNpo">มูลนิธิ / สมาคม / อื่นๆ</strong>
+                  <span data-i18n="estEntNpoSub">นิติบุคคลเฉพาะทางหรืออาคารชุด</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Revenue Scale -->
+            <div>
+              <div class="est-group-label">
+                <label for="rev-slider"><span class="est-step-badge">2</span><span data-i18n="estStep2">ระดับรายได้รวมประจำปี (โดยประมาณ)</span></label>
+                <span class="est-rev-badge" id="rev-display">5 – 20 ล้านบาท</span>
+              </div>
+              <input type="range" id="rev-slider" class="est-slider" min="0" max="5" step="1" value="2" aria-label="ระดับรายได้รวมประจำปี">
+              <div class="est-rev-chips" role="group" aria-label="เลือกช่วงรายได้ด่วน">
+                <button type="button" class="est-chip" data-rev-idx="0">งบเปล่า / ไม่มีรายได้</button>
+                <button type="button" class="est-chip" data-rev-idx="1">ไม่เกิน 5 ลบ.</button>
+                <button type="button" class="est-chip is-selected" data-rev-idx="2">5 – 20 ลบ.</button>
+                <button type="button" class="est-chip" data-rev-idx="3">20 – 50 ลบ.</button>
+                <button type="button" class="est-chip" data-rev-idx="4">50 – 100 ลบ.</button>
+                <button type="button" class="est-chip" data-rev-idx="5">มากกว่า 100 ลบ.</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Complexity / Add-ons -->
+            <div>
+              <div class="est-group-label">
+                <span><span class="est-step-badge">3</span><span data-i18n="estStep3">ปัจจัยและขอบเขตงานเพิ่มเติม</span></span>
+              </div>
+              <div class="est-addons-wrap">
+                <button type="button" class="est-addon-btn" data-audit-addon="inventory" aria-pressed="false">
+                  <span class="est-addon-check" aria-hidden="true">✓</span>
+                  <span data-i18n="addonInv">มีสินค้าคงเหลือ (สังเกตการณ์ตรวจนับ)</span>
+                </button>
+                <button type="button" class="est-addon-btn" data-audit-addon="boi" aria-pressed="false">
+                  <span class="est-addon-check" aria-hidden="true">✓</span>
+                  <span data-i18n="addonBoi">กิจการได้รับสิทธิส่งเสริมการลงทุน (BOI)</span>
+                </button>
+                <button type="button" class="est-addon-btn" data-audit-addon="english" aria-pressed="false">
+                  <span class="est-addon-check" aria-hidden="true">✓</span>
+                  <span data-i18n="addonEng">ต้องการงบการเงินฉบับภาษาอังกฤษ</span>
+                </button>
+                <button type="button" class="est-addon-btn" data-audit-addon="kd_partner" aria-pressed="false">
+                  <span class="est-addon-check" aria-hidden="true">✓</span>
+                  <span data-i18n="addonKd">จัดทำบัญชีโดยสำนักงานบัญชี KD</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="estimator-summary reveal" style="--stagger: 120ms;">
+            <span class="est-tier-pill" id="audit-tier-badge">Growth Corporate Audit</span>
+            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.75);" data-i18n="estOutLabel">ค่าธรรมเนียมสอบบัญชีประจำปีประมาณการ</p>
+            <div class="est-price-output" id="audit-price-output">
+              ฿16,000 – ฿24,000 <span class="est-price-unit">/ ปี</span>
+            </div>
+
+            <div class="est-includes-box">
+              <p style="font-family:var(--font-display);font-size:0.94rem;font-weight:600;color:#FFFFFF;" data-i18n="estScopeTitle">เอกสารและขอบเขตที่รวมในการปฏิบัติงาน</p>
+              <ul class="est-includes-list" id="audit-includes-list"></ul>
+            </div>
+
+            <p class="est-disclaimer" data-i18n="estDisclaimer">
+              * อัตราดังกล่าวเป็นการประมาณการเบื้องต้น ยังไม่รวมภาษีมูลค่าเพิ่ม ค่าธรรมเนียมจริงพิจารณาจากขนาดสินทรัพย์ จำนวนรายการค้า ความซับซ้อนของบัญชี และความพร้อมของเอกสารหลักฐาน
+            </p>
+
+            <div style="margin-top: 20px; display: grid; gap: 10px;">
+              <button type="button" class="btn btn-gold" id="audit-send-quote" data-i18n="estSendQuote">ส่งข้อมูลนี้เพื่อขอใบเสนอราคาสอบบัญชี →</button>
+              <a href="https://line.me/R/ti/p/@kdaccounting" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light" data-i18n="estLineBtn">ประสานงานผ่าน LINE @kdaccounting</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 6: 5-STEP AUDIT METHODOLOGY + GOLD TSQM QUALITY BANNER
+         ======================================================================== -->
+    <section id="quality" class="section surface-navy">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <span class="eyebrow">AUDIT METHODOLOGY &amp; TSQM QUALITY</span>
+            <h2 class="section-title" data-i18n="qualTitle">กระบวนการสอบบัญชี 5 ขั้นตอน<br>และมาตรฐานการบริหารคุณภาพ (TSQM)</h2>
+            <p class="section-desc" data-i18n="qualDesc">
+              ทุกขั้นตอนการตรวจสอบออกแบบให้สอดคล้องกับมาตรฐานการสอบบัญชี (TSA) เพื่อให้รายงานผู้สอบบัญชีมีความน่าเชื่อถือและส่งมอบตรงตามกำหนดเวลา
+            </p>
+          </div>
+        </div>
+
+        <div class="methodology-5-grid">
+          <div class="method-card reveal">
+            <span class="method-step">01</span>
+            <h3 data-i18n="m1Title">วางแผนและประเมินความเสี่ยง</h3>
+            <p data-i18n="m1Desc">ทำความเข้าใจธุรกิจ กำหนดระดับความมีสาระสำคัญ และประเมินความเสี่ยงในรายการบัญชีหลัก</p>
+          </div>
+
+          <div class="method-card reveal" style="--stagger: 60ms;">
+            <span class="method-step">02</span>
+            <h3 data-i18n="m2Title">ประเมินการควบคุมภายใน</h3>
+            <p data-i18n="m2Desc">ทดสอบกระบวนการอนุมัติเอกสารรับ–จ่าย ระบบคลังสินค้า และจุดควบคุมภายในที่สำคัญ</p>
+          </div>
+
+          <div class="method-card reveal" style="--stagger: 120ms;">
+            <span class="method-step">03</span>
+            <h3 data-i18n="m3Title">ตรวจสอบหลักฐานและรายการ</h3>
+            <p data-i18n="m3Desc">ขอคำยืนยันยอดธนาคาร ลูกหนี้–เจ้าหนี้ สุ่มตรวจเอกสารประกอบ และสังเกตการณ์ตรวจนับ</p>
+          </div>
+
+          <div class="method-card reveal" style="--stagger: 180ms;">
+            <span class="method-step">04</span>
+            <h3 data-i18n="m4Title">สอบทานงบและประเด็นภาษี</h3>
+            <p data-i18n="m4Desc">สอบทานความครบถ้วนของการเปิดเผยข้อมูลในหมายเหตุประกอบงบและการปรับปรุงภาษี</p>
+          </div>
+
+          <div class="method-card reveal" style="--stagger: 240ms;">
+            <span class="method-step">05</span>
+            <h3 data-i18n="m5Title">ออกรายงาน CPA &amp; ข้อเสนอแนะ</h3>
+            <p data-i18n="m5Desc">ลงนามรายงานผู้สอบบัญชีรับอนุญาต พร้อมจัดส่งจดหมายข้อเสนอแนะเพื่อพัฒนาการควบคุมภายใน</p>
+          </div>
+        </div>
+
+        <!-- Gold Quality Banner -->
+        <div class="tsqm-banner reveal">
+          <div class="tsqm-gold-side">
+            <span style="font-family:var(--font-latin);font-size:0.76rem;font-weight:800;letter-spacing:0.12em;">QUALITY POLICY · TSQM</span>
+            <h3 data-i18n="tsqmTitle">นโยบายคุณภาพงานสอบบัญชีและคู่มือเตรียมความพร้อม</h3>
+            <p data-i18n="tsqmDesc">
+              สำนักงาน สอบบัญชี KCA มุ่งมั่นรักษามาตรฐานการบริหารคุณภาพ (TSQM) สำหรับงานตรวจสอบบัญชีและงานให้ความเชื่อมั่นอื่น พร้อมจัดเตรียมรายการตรวจสอบเอกสาร (Audit Readiness Checklist) ช่วยให้นิติบุคคลเตรียมข้อมูลได้ครบถ้วนก่อนวันเข้าตรวจสอบ
+            </p>
+            <div>
+              <button type="button" class="btn btn-navy" id="open-checklist-btn" data-i18n="tsqmBtn">เปิดคู่มือเตรียมเอกสารรับการตรวจบัญชี (Checklist) →</button>
+            </div>
+          </div>
+
+          <div class="tsqm-visual-side">
+            <div class="tsqm-guide-cover">
+              <small>KCA AUDIT QUALITY</small>
+              <strong data-i18n="tsqmCoverTitle">คู่มือการเตรียมเอกสารรับการตรวจสอบงบการเงินประจำปี</strong>
+              <div class="tsqm-guide-meta">
+                <span>บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด</span><br>
+                <span>TSA · TFRS for NPAEs · TSQM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 7: AUDIT INSIGHTS & LIVE PARTNER UPDATES
+         ======================================================================== -->
+    <section id="insights" class="section surface-white">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <span class="eyebrow">AUDIT INSIGHTS &amp; PARTNER UPDATES</span>
+            <h2 class="section-title" data-i18n="insightsTitle">เรื่องน่ารู้ด้านการสอบบัญชีและอัปเดตล่าสุด</h2>
+            <p class="section-desc" data-i18n="insightsDesc">
+              บทความวิชาชีพด้านการเตรียมความพร้อมรับการตรวจสอบงบการเงิน ข้อกำหนดทางกฎหมาย และความเคลื่อนไหวร่วมกับพันธมิตรสำนักงานบัญชี KD
+            </p>
+          </div>
+        </div>
+
+        <div class="insights-hub-grid">
+          <div class="articles-list">
+            <article class="article-card reveal">
+              <div class="article-tag-row">
+                <span class="article-tag">AUDIT GOVERNANCE</span>
+                <span class="article-read-time">อ่าน 3 นาที</span>
+              </div>
+              <h3>ความแตกต่างระหว่างผู้ทำบัญชี (CPD) และผู้สอบบัญชีรับอนุญาต (CPA) ตามกฎหมายไทย</h3>
+              <p>เหตุใดกฎหมายจึงกำหนดให้ผู้จัดทำงบการเงินและผู้ตรวจสอบรับรองงบการเงินต้องเป็นบุคคลที่เป็นอิสระต่อกัน และประโยชน์ต่อความน่าเชื่อถือของกิจการ</p>
+              <button type="button" class="article-open-btn" data-article-id="0">อ่านบทความฉบับเต็ม →</button>
+            </article>
+
+            <article class="article-card reveal" style="--stagger: 70ms;">
+              <div class="article-tag-row">
+                <span class="article-tag">YEAR-END PREPARATION</span>
+                <span class="article-read-time">อ่าน 4 นาที</span>
+              </div>
+              <h3>รายการเอกสารสำคัญที่นิติบุคคลควรจัดเตรียมก่อนปิดงบการเงินและตรวจนับสินค้าคงเหลือ</h3>
+              <p>แนวทางการจัดทำงบกระทบยอดเงินฝากธนาคาร รายละเอียดประกอบงบทดลอง และข้อควรปฏิบัติในวันสังเกตการณ์ตรวจนับสินค้าคงเหลือสิ้นปี</p>
+              <button type="button" class="article-open-btn" data-article-id="1">อ่านบทความฉบับเต็ม →</button>
+            </article>
+
+            <article class="article-card reveal" style="--stagger: 140ms;">
+              <div class="article-tag-row">
+                <span class="article-tag">STATUTORY COMPLIANCE</span>
+                <span class="article-read-time">อ่าน 3 นาที</span>
+              </div>
+              <h3>กำหนดการประชุมใหญ่สามัญผู้ถือหุ้น (AGM) และการนำส่งงบการเงินผ่าน DBD e-Filing</h3>
+              <p>สรุปกรอบระยะเวลาตามประมวลกฎหมายแพ่งและพาณิชย์และ พ.ร.บ.การบัญชี พ.ศ. 2543 เพื่อป้องกันเบี้ยปรับจากการนำส่งงบการเงินล่าช้า</p>
+              <button type="button" class="article-open-btn" data-article-id="2">อ่านบทความฉบับเต็ม →</button>
+            </article>
+          </div>
+
+          <aside class="partner-live-box reveal" style="--stagger: 100ms;" aria-label="อัปเดตจากเครือข่ายพันธมิตร KD และ KCA">
+            <div class="partner-live-head">
+              <div>
+                <small>LIVE PARTNER UPDATES · KD &amp; KCA</small>
+                <strong>ความเคลื่อนไหวร่วมกับสำนักงานบัญชี KD</strong>
+              </div>
+              <span class="live-badge-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>LIVE</span>
+              </span>
+            </div>
+
+            <div class="partner-fb-frame">
+              <iframe
+                id="partner-fb-iframe"
+                title="อัปเดตสดจากเพจ Facebook บัญชีดีดี by KD และเครือข่าย KCA"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fkdaccountingoffice%2F&amp;tabs=timeline&amp;width=340&amp;height=470&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false">
+              </iframe>
+            </div>
+
+            <div class="partner-live-foot">
+              <a href="https://kornkung000.github.io/kd-accounting-office/" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:10px 16px;font-size:0.84rem;" data-i18n="partnerKdBtn">เข้าชมเว็บไซต์สำนักงานบัญชี เคดี แอ็คเคาน์ติ้ง →</a>
+              <a href="https://www.facebook.com/kdaccountingoffice/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light" style="padding:10px 16px;font-size:0.84rem;">ติดตามเพจ Facebook บัญชีดีดี by KD ↗</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 8: CONTACT CTA BANNER, FORM & OFFICE REGISTRY MAP
+         ======================================================================== -->
+    <section id="contact" class="section surface-slate">
+      <div class="container">
+        <div class="contact-cta-banner reveal">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">CONSULT WITH KCA AUDITORS</span>
+            <h2 data-i18n="ctaBannerTitle">ต้องการปรึกษาด้านการตรวจสอบบัญชี?</h2>
+            <p style="color:var(--ink-secondary);max-width:680px;" data-i18n="ctaBannerDesc">
+              ทีมงานผู้สอบบัญชีรับอนุญาตและที่ปรึกษาของสำนักงาน สอบบัญชี KCA พร้อมให้คำแนะนำด้านการตรวจสอบงบการเงินประจำปี การตรวจสอบพิเศษ และการวางระบบควบคุมภายใน
+            </p>
+          </div>
+          <a href="#consultation-form" class="btn btn-gold" data-i18n="ctaBannerBtn">นัดหมายปรึกษาฝ่ายสอบบัญชี →</a>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-form-card reveal" id="contact-form-card">
+            <h3 style="font-size:1.38rem;margin-bottom:6px;" data-i18n="formTitle">แบบฟอร์มติดต่อและขอใบเสนอราคางานสอบบัญชี</h3>
+            <p style="font-size:0.9rem;color:var(--ink-muted);margin-bottom:22px;" data-i18n="formSub">
+              ระบุข้อมูลนิติบุคคลและรอบระยะเวลาบัญชี เพื่อรับข้อเสนอขอบเขตงานและอัตราค่าธรรมเนียมสอบบัญชี
+            </p>
+
+            <form id="consultation-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="contact-name" data-i18n="fName">ชื่อ–นามสกุล <span style="color:#C88A18;">*</span></label>
+                  <input type="text" id="contact-name" class="form-control" placeholder="เช่น คุณกานต์ดา วงศ์สุวรรณ" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-company" data-i18n="fCompany">ชื่อนิติบุคคล / บริษัท</label>
+                  <input type="text" id="contact-company" class="form-control" placeholder="เช่น บจก. เอสเอ็มอี เทรดดิ้ง">
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-phone" data-i18n="fPhone">หมายเลขโทรศัพท์ หรือ LINE ID <span style="color:#C88A18;">*</span></label>
+                  <input type="text" id="contact-phone" class="form-control" placeholder="เช่น 08x-xxx-xxxx หรือ @lineid" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-subject" data-i18n="fSubject">หัวข้อบริการที่สนใจ</label>
+                  <select id="contact-subject" class="form-control">
+                    <option value="ขอใบเสนอราคาบริการตรวจสอบบัญชีประจำปี (CPA)">ขอใบเสนอราคาบริการตรวจสอบบัญชีประจำปี (CPA)</option>
+                    <option value="บริการตรวจสอบบัญชี">บริการตรวจสอบบัญชี</option>
+                    <option value="บริการตรวจสอบพิเศษ">บริการตรวจสอบพิเศษ</option>
+                    <option value="ที่ปรึกษาด้านบัญชีและภาษี">ที่ปรึกษาด้านบัญชีและภาษี</option>
+                    <option value="ที่ปรึกษาด้านการบริหารจัดการ">ที่ปรึกษาด้านการบริหารจัดการ</option>
+                    <option value="ประสานงานทำบัญชีร่วมกับสำนักงานบัญชี KD">ประสานงานทำบัญชีร่วมกับสำนักงานบัญชี KD</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="contact-message" data-i18n="fMsg">รายละเอียดกิจการ รอบระยะเวลาบัญชี และประมาณการรายได้</label>
+                  <textarea id="contact-message" class="form-control" placeholder="ระบุประเภทธุรกิจ รอบปีบัญชี (เช่น สิ้นสุด 31 ธ.ค.) และบริการตรวจสอบที่ต้องการ..."></textarea>
+                </div>
+              </div>
+
+              <div id="form-error" class="form-error" role="alert"></div>
+
+              <div style="margin-top: 20px;">
+                <button type="submit" class="btn btn-gold" style="width: 100%;" data-i18n="fSubmit">ส่งคำขอรับใบเสนอราคางานสอบบัญชี →</button>
+              </div>
+            </form>
+
+            <div id="form-confirmation" class="form-confirmation" role="status">
+              <strong style="display:block;color:#15803D;margin-bottom:6px;">✓ บันทึกข้อมูลเรียบร้อยแล้ว</strong>
+              <p style="font-size:0.88rem;color:var(--ink-secondary);">
+                ท่านสามารถคัดลอกสรุปรายละเอียดด้านล่างเพื่อส่งผ่าน LINE Official <strong>@kdaccounting</strong> หรือกดส่งต่อทางอีเมลได้ทันที
+              </p>
+              <div id="confirm-summary-text" class="form-confirm-summary"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="button" id="copy-quote-btn" class="btn btn-gold" style="padding:10px 18px;font-size:0.84rem;">คัดลอกข้อความส่ง LINE @kdaccounting</button>
+                <a id="mailto-quote-btn" href="mailto:customerkd.marketing@gmail.com" class="btn btn-outline-dark" style="padding:10px 18px;font-size:0.84rem;">ส่งต่อทางอีเมล ↗</a>
+                <button type="button" id="reset-form-btn" class="btn btn-outline-dark" style="padding:10px 16px;font-size:0.84rem;">กรอกข้อมูลใหม่</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-navy-panel reveal" style="--stagger: 120ms;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:6px;">OFFICE &amp; CORPORATE REGISTRY</span>
+              <h3 style="color:#FFFFFF;font-size:1.2rem;">บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด</h3>
+              <p style="font-size:0.84rem;color:rgba(255,255,255,0.72);">KCA Accounting and Management Consultants Co., Ltd. · เลขทะเบียน 0105539004701</p>
+            </div>
+
+            <div class="contact-info-list">
+              <!-- หมายเหตุ: หมายเลขโทรศัพท์จากฐานข้อมูลนิติบุคคลสาธารณะและสายตรงประสานงาน สามารถปรับปรุงเพิ่มเติมได้โดยตรง -->
+              <div class="contact-info-item">
+                <span class="contact-icon-circle" aria-hidden="true">☎</span>
+                <div class="contact-info-text">
+                  <small>โทรศัพท์สำนักงาน / สายตรงประสานงาน KD–KCA</small>
+                  <strong>02-559-2953–4 · 02-559-2994</strong>
+                  <a href="tel:0952490739" style="color:#F3C15D;">สายตรงประสานงาน: 095-249-0739</a>
+                </div>
+              </div>
+
+              <!-- หมายเหตุ: ใช้อีเมลและ LINE ประสานงานร่วมกับ KD Accounting Office ระหว่างที่โดเมน kca.co.th ยังไม่เปิดใช้งาน -->
+              <div class="contact-info-item">
+                <span class="contact-icon-circle" aria-hidden="true">✉</span>
+                <div class="contact-info-text">
+                  <small>LINE Official &amp; อีเมลประสานงาน</small>
+                  <a href="https://line.me/R/ti/p/@kdaccounting" target="_blank" rel="noopener noreferrer">LINE OA: @kdaccounting ↗</a>
+                  <a href="mailto:customerkd.marketing@gmail.com">customerkd.marketing@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-icon-circle" aria-hidden="true">📍</span>
+                <div class="contact-info-text">
+                  <small>ที่ตั้งสำนักงาน</small>
+                  <strong>1213/216 หมู่บ้านทาวน์อินทาวน์ ซอย 8/2 (ซอยลาดพร้าว 94 ถนนศรีวรา) แขวงพลับพลา เขตวังทองหลาง กรุงเทพมหานคร 10310</strong>
+                </div>
+              </div>
+
+              <!-- หมายเหตุ: เวลาทำการมาตรฐาน สามารถปรับแก้ไขช่วงเวลาได้ตามจริง -->
+              <div class="contact-info-item">
+                <span class="contact-icon-circle" aria-hidden="true">🕒</span>
+                <div class="contact-info-text">
+                  <small>เวลาทำการ</small>
+                  <strong>วันจันทร์ – ศุกร์ เวลา 08:30 – 17:30 น. (นัดหมายล่วงหน้าได้)</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-frame-wrap">
+              <iframe
+                title="แผนที่สำนักงาน สอบบัญชี KCA ทาวน์อินทาวน์ ซอย 8/2"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=1213%2F216%20%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%20%E0%B8%8B%E0%B8%AD%E0%B8%A2%208%2F2%20%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%2010310&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
+              </iframe>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=1213/216+%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C+%E0%B8%8B%E0%B8%AD%E0%B8%A2+8/2+%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E+10310" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light" style="width:100%;">
+              เปิดนำทางใน Google Maps ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SECTION 9: SOVEREIGN FOOTER
+       ======================================================================== -->
+  <footer class="kca-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-gold-lockup">
+            <div class="footer-gold-title">KCA AUDITING</div>
+            <div class="footer-gold-sub">AUDIT &amp; ASSURANCE · SINCE 1996</div>
+          </div>
+          <p style="font-size:0.88rem;line-height:1.7;">
+            บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด ให้บริการตรวจสอบงบการเงิน การตรวจสอบพิเศษ ที่ปรึกษาด้านบัญชี ภาษีอากร และการบริหารจัดการ ตามมาตรฐานวิชาชีพไทยและสากล
+          </p>
+          <div class="footer-compliance-box">
+            <strong>TFAC &amp; DBD e-Filing Ready</strong><br>
+            ปฏิบัติงานตามมาตรฐาน TSA / TFRS / TSQM
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title" data-i18n="footColAbout">เกี่ยวกับสำนักงาน</h4>
+          <ul class="footer-links">
+            <li><a href="#about">ข้อมูลนิติบุคคล KCA</a></li>
+            <li><a href="#sectors">กลุ่มธุรกิจที่ให้บริการ</a></li>
+            <li><a href="#quality">กระบวนการสอบบัญชี 5 ขั้นตอน</a></li>
+            <li><a href="#insights">เรื่องน่ารู้ด้านการสอบบัญชี</a></li>
+            <li><a href="https://kornkung000.github.io/kd-accounting-office/" target="_blank" rel="noopener noreferrer">สำนักงานบัญชี เคดี แอ็คเคาน์ติ้ง ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title" data-i18n="footColServices">บริการหลักของเรา</h4>
+          <ul class="footer-links">
+            <li><a href="#services" data-jump-service="audit">บริการตรวจสอบบัญชี (CPA)</a></li>
+            <li><a href="#services" data-jump-service="special">บริการตรวจสอบพิเศษ</a></li>
+            <li><a href="#services" data-jump-service="tax">ที่ปรึกษาด้านบัญชีและภาษี</a></li>
+            <li><a href="#services" data-jump-service="consulting">ที่ปรึกษาด้านการบริหารจัดการ</a></li>
+            <li><a href="#estimator">ประเมินค่าธรรมเนียมสอบบัญชี</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด</h4>
+          <ul class="footer-links">
+            <li>1213/216 หมู่บ้านทาวน์อินทาวน์ ซอย 8/2 (ซอยลาดพร้าว 94) แขวงพลับพลา เขตวังทองหลาง กรุงเทพฯ 10310</li>
+            <li>โทรสำนักงาน: 02-559-2953–4, 02-559-2994</li>
+            <li><a href="tel:0952490739">สายตรงประสานงาน: 095-249-0739</a></li>
+            <li><a href="https://line.me/R/ti/p/@kdaccounting" target="_blank" rel="noopener noreferrer">LINE OA: @kdaccounting</a></li>
+            <li><a href="mailto:customerkd.marketing@gmail.com">customerkd.marketing@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด (สำนักงาน สอบบัญชี KCA) · เลขทะเบียน 0105539004701</span>
+        <span>พันธมิตรงานทำบัญชี: <a href="https://kornkung000.github.io/kd-accounting-office/" target="_blank" rel="noopener noreferrer" style="color:#ECAC33;text-decoration:underline;">สำนักงานบัญชี เคดี แอ็คเคาน์ติ้ง (KD Accounting Office)</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Contact Widget + Back-to-Top Square -->
+  <div class="floating-widget" id="floating-widget">
+    <div class="floating-menu" id="floating-menu" aria-hidden="true">
+      <a href="https://line.me/R/ti/p/@kdaccounting" target="_blank" rel="noopener noreferrer" class="floating-item">
+        <span>LINE @kdaccounting</span>
+      </a>
+      <a href="tel:0952490739" class="floating-item">
+        <span>สายตรง 095-249-0739</span>
+      </a>
+      <a href="tel:025592953" class="floating-item">
+        <span>สำนักงาน 02-559-2953–4</span>
+      </a>
+      <a href="https://m.me/kdaccountingoffice" target="_blank" rel="noopener noreferrer" class="floating-item">
+        <span>Facebook Messenger</span>
+      </a>
+    </div>
+    <button type="button" class="floating-trigger" id="floating-trigger" aria-expanded="false" aria-controls="floating-menu" data-i18n="floatTrigger">
+      <span>ติดต่อฝ่ายสอบบัญชี</span>
+    </button>
+  </div>
+
+  <a href="#home" class="back-top-square" aria-label="กลับขึ้นด้านบน">↑</a>
+
+  <!-- Audit Readiness Checklist Modal -->
+  <div id="checklist-modal-backdrop" class="kca-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checklist-modal-title" aria-hidden="true">
+    <div class="kca-modal">
+      <div class="kca-modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:4px;">AUDIT READINESS CHECKLIST</span>
+          <h3 id="checklist-modal-title">คู่มือเตรียมเอกสารรับการตรวจสอบงบการเงินประจำปี</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="checklist-modal-close" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+
+      <p style="font-size:0.88rem;color:var(--ink-secondary);">
+        ความคืบหน้าการจัดเตรียมเอกสาร: <strong id="checklist-progress-label">0 / 7 รายการ</strong>
+      </p>
+      <div class="checklist-progress-bar">
+        <div class="checklist-progress-fill" id="checklist-progress-fill"></div>
+      </div>
+
+      <div class="checklist-items-list" id="checklist-items-list">
+        <label class="checklist-row"><input type="checkbox" class="audit-chk"><span>1. งบทดลองประจำปี สมุดรายวัน และบัญชีแยกประเภทครบทุกหมวดบัญชี</span></label>
+        <label class="checklist-row"><input type="checkbox" class="audit-chk"><span>2. Statement ธนาคารทุกบัญชีจนถึงวันสิ้นงวด พร้อมงบกระทบยอดเงินฝากธนาคาร</span></label>
+        <label class="checklist-row"><input type="checkbox" class="audit-chk"><span>3. รายละเอียดลูกหนี้การค้าและเจ้าหนี้การค้าแยกตามรายตัวและอายุหนี้ (Aging)</span></label>
+        <label class="checklist-row"><input type="checkbox" class="audit-chk"><span>4. รายงานสินค้าคงเหลือ ณ วันสิ้นงวด และเอกสารการตรวจนับสินค้าคงเหลือ</span></label>
+        <label class="checklist-row"><input type="checkbox" class="audit-chk"><span>5. ทะเบียนทรัพย์สินถาวร ตารางคำนวณค่าเสื่อมราคา และหลักฐานซื้อ/จำหน่ายทรัพย์สิน</span></label>
+        <label class="checklist-row"><input type="checkbox" class="audit-chk"><span>6. แบบแสดงรายการภาษีประจำเดือน (ภ.พ. 30, ภ.ง.ด. 1/3/53) และประกันสังคม สปส. 1-10</span></label>
+        <label class="checklist-row"><input type="checkbox" class="audit-chk"><span>7. สำเนาหนังสือรับรองบริษัท รายงานการประชุมผู้ถือหุ้น และสัญญาเงินกู้/เช่าซื้อที่สำคัญ</span></label>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;">
+        <button type="button" class="btn btn-outline-dark" id="checklist-print-btn">พิมพ์ / บันทึกเป็น PDF</button>
+        <a href="#contact" class="btn btn-gold" id="checklist-contact-btn">ติดต่อฝ่ายสอบบัญชี →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="article-modal-backdrop" class="kca-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="article-modal-title" aria-hidden="true">
+    <div class="kca-modal">
+      <div class="kca-modal-head">
+        <div>
+          <span class="eyebrow" id="article-modal-tag" style="margin-bottom:4px;">AUDIT INSIGHTS</span>
+          <h3 id="article-modal-title">บทความวิชาชีพ</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="article-modal-close" aria-label="ปิดบทความ">✕</button>
+      </div>
+      <div id="article-modal-body" style="font-size:0.95rem;line-height:1.8;color:var(--ink-secondary);display:grid;gap:14px;"></div>
+      <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--hairline);display:flex;justify-content:flex-end;">
+        <a href="#contact" class="btn btn-gold" id="article-contact-btn">ปรึกษาทีมผู้สอบบัญชี KCA →</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var currentLang = 'th';
+
+      /* ----------------------------------------------------------------------
+         1. Header Scroll, Mobile Drawer & Scroll Spy
+         ---------------------------------------------------------------------- */
+      var header = document.getElementById('kca-header');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.kca-nav-link'));
+      var mobileOpenBtn = document.getElementById('mobile-menu-open');
+      var mobileCloseBtn = document.getElementById('mobile-menu-close');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      var mobileDrawerLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-nav-link, .mobile-cta-link'));
+
+      window.addEventListener('scroll', function () {
+        if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+      }, { passive: true });
+
+      function setMobileDrawer(open) {
+        if (!mobileDrawer) return;
+        if (!open && mobileDrawer.contains(document.activeElement)) {
+          if (mobileOpenBtn) mobileOpenBtn.focus();
+          else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        }
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (mobileOpenBtn) mobileOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('drawer-open', open);
+        if (open && mobileCloseBtn) {
+          setTimeout(function () { mobileCloseBtn.focus(); }, 60);
+        }
+      }
+
+      if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', function () { setMobileDrawer(true); });
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', function () { setMobileDrawer(false); });
+      mobileDrawerLinks.forEach(function (link) {
+        link.addEventListener('click', function () { setMobileDrawer(false); });
+      });
+
+      var spyIds = ['home', 'about', 'services', 'sectors', 'quality', 'contact'];
+      if ('IntersectionObserver' in window) {
+        var spyObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              navLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('data-nav') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-38% 0px -48% 0px', threshold: 0.01 });
+
+        spyIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) spyObserver.observe(el);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. Scroll Reveal Animations
+         ---------------------------------------------------------------------- */
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        var revealObs = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+        revealEls.forEach(function (el) { revealObs.observe(el); });
+        setTimeout(function () {
+          revealEls.forEach(function (el) {
+            if (el.getBoundingClientRect().top < window.innerHeight * 1.15) {
+              el.classList.add('is-visible');
+            }
+          });
+        }, 1200);
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. Hero 2-Slide Slider
+         ---------------------------------------------------------------------- */
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
+      var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
+      var heroPrev = document.getElementById('hero-prev');
+      var heroNext = document.getElementById('hero-next');
+      var heroBox = document.getElementById('hero-slider-box');
+      var activeSlide = 0;
+      var slideTimer = null;
+
+      function showSlide(index) {
+        activeSlide = (index + slides.length) % slides.length;
+        slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === activeSlide); });
+        dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === activeSlide); });
+      }
+
+      if (heroPrev) heroPrev.addEventListener('click', function () { showSlide(activeSlide - 1); });
+      if (heroNext) heroNext.addEventListener('click', function () { showSlide(activeSlide + 1); });
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          showSlide(parseInt(dot.getAttribute('data-slide-to'), 10) || 0);
+        });
+      });
+
+      function startAutoSlide() {
+        if (prefersReducedMotion || slideTimer) return;
+        slideTimer = setInterval(function () { showSlide(activeSlide + 1); }, 7000);
+      }
+
+      function stopAutoSlide() {
+        if (slideTimer) {
+          clearInterval(slideTimer);
+          slideTimer = null;
+        }
+      }
+
+      if (heroBox) {
+        heroBox.addEventListener('mouseenter', stopAutoSlide);
+        heroBox.addEventListener('mouseleave', startAutoSlide);
+      }
+      startAutoSlide();
+
+      /* ----------------------------------------------------------------------
+         4. Interactive Tabbed Services & Jump Links
+         ---------------------------------------------------------------------- */
+      var SERVICE_TABS = {
+        audit: {
+          std: 'THAI STANDARDS ON AUDITING (TSA / ISA)',
+          th: {
+            title: 'บริการตรวจสอบบัญชีและรับรองงบการเงิน (Statutory Audit)',
+            desc: 'บริการตรวจสอบบัญชีภายนอกโดยผู้สอบบัญชีรับอนุญาต (CPA) เพื่อแสดงความเห็นต่องบการเงินประจำปีตามมาตรฐานการสอบบัญชี (TSA) ภายใต้ พ.ร.บ.การบัญชี พ.ศ. 2543 และข้อกำหนดจรรยาบรรณแห่งวิชาชีพ',
+            scopeTitle: 'ขอบเขตการปฏิบัติงานสอบบัญชี',
+            scope: [
+              'วางแผนการตรวจสอบและประเมินความเสี่ยงของการแสดงข้อมูลที่ขัดต่อข้อเท็จจริงอันเป็นสาระสำคัญ',
+              'ตรวจสอบรายการบัญชีหลัก เอกสารหลักฐาน และขอคำยืนยันยอดธนาคาร ลูกหนี้ และเจ้าหนี้',
+              'สังเกตการณ์การตรวจนับสินค้าคงเหลือและสินทรัพย์ถาวร ณ วันสิ้นรอบระยะเวลาบัญชี',
+              'สอบทานความครบถ้วนของการเปิดเผยข้อมูลในหมายเหตุประกอบงบการเงินตาม TFRS for NPAEs'
+            ],
+            deliverTitle: 'เอกสารส่งมอบและผลลัพธ์สำคัญ',
+            deliver: [
+              'รายงานของผู้สอบบัญชีรับอนุญาต (Independent Auditor’s Report)',
+              'งบแสดงฐานะการเงิน งบกำไรขาดทุน และหมายเหตุประกอบงบการเงินที่ผ่านการตรวจสอบ',
+              'จดหมายข้อเสนอแนะผู้บริหาร (Management Letter) เพื่อยกระดับระบบควบคุมภายใน',
+              'รองรับการนำส่งงบการเงินประจำปีผ่านระบบ DBD e-Filing และกรมสรรพากร'
+            ],
+            cta: 'ขอใบเสนอราคาบริการตรวจสอบบัญชี →',
+            subject: 'บริการตรวจสอบบัญชี'
+          },
+          en: {
+            title: 'Statutory Financial Statement Audit (CPA)',
+            desc: 'Independent external audit performed by Certified Public Accountants (CPAs) in accordance with Thai Standards on Auditing (TSA), aligned with International Standards on Auditing (ISA) and the TFAC Code of Ethics.',
+            scopeTitle: 'Scope of Audit Engagement',
+            scope: [
+              'Risk assessment and materiality planning tailored to client business cycles',
+              'Substantive testing, bank & third-party confirmations, and analytical reviews',
+              'Physical inventory count observation and fixed-asset verification',
+              'Review of financial statement disclosures under TFRS for NPAEs'
+            ],
+            deliverTitle: 'Key Deliverables',
+            deliver: [
+              'Signed Independent Auditor’s Report (CPA)',
+              'Audited statutory financial statements and accompanying notes',
+              'Management Letter highlighting internal control recommendations',
+              'Readiness support for annual DBD e-Filing and Revenue Department submission'
+            ],
+            cta: 'Request Statutory Audit Proposal →',
+            subject: 'บริการตรวจสอบบัญชี'
+          }
+        },
+        special: {
+          std: 'TSRS 4400 · AGREED-UPON PROCEDURES & DUE DILIGENCE',
+          th: {
+            title: 'บริการตรวจสอบพิเศษ (Special Audit & Due Diligence)',
+            desc: 'บริการตรวจสอบเฉพาะประเด็นตามวัตถุประสงค์ทางธุรกิจ การตรวจสอบวิเคราะห์สถานะกิจการ (Due Diligence) การปฏิบัติตามวิธีการที่ตกลงร่วมกัน ตลอดจนการตรวจรับรองทำลายสินค้าตามหลักเกณฑ์กรมสรรพากร',
+            scopeTitle: 'ขอบเขตงานตรวจสอบพิเศษ',
+            scope: [
+              'การตรวจสอบวิเคราะห์สถานะทางการเงินและภาษี (Financial & Tax Due Diligence)',
+              'การตรวจสอบตามวิธีการที่ตกลงร่วมกัน (Agreed-Upon Procedures: AUP)',
+              'การตรวจนับสินค้าคงเหลือ ตรวจนับทรัพย์สิน และตรวจรับรองการทำลายสินค้าเสื่อมสภาพ',
+              'การตรวจสอบรายการเฉพาะทางตามเงื่อนไขผู้ถือหุ้น ธนาคาร หรือคู่ค้า'
+            ],
+            deliverTitle: 'เอกสารส่งมอบและประโยชน์ต่อองค์กร',
+            deliver: [
+              'รายงานข้อเท็จจริงที่พบจากการปฏิบัติงานตรวจสอบตามวิธีที่ตกลงร่วมกัน',
+              'รายงานสรุปความเสี่ยงและประเด็นสำคัญทางการเงินสำหรับการตัดสินใจลงทุน',
+              'หนังสือรับรองการตรวจนับหรือทำลายสินค้าเพื่อใช้เป็นหลักฐานทางภาษีที่ถูกต้อง',
+              'ข้อเสนอแนะเชิงลึกในการจัดการความเสี่ยงเฉพาะจุด'
+            ],
+            cta: 'ขอรับคำปรึกษางานตรวจสอบพิเศษ →',
+            subject: 'บริการตรวจสอบพิเศษ'
+          },
+          en: {
+            title: 'Special Audit, AUP & Financial Due Diligence',
+            desc: 'Targeted assurance engagements including Agreed-Upon Procedures (AUP), Financial & Tax Due Diligence for M&A or investment, and certified inventory destruction observations.',
+            scopeTitle: 'Special Engagement Scope',
+            scope: [
+              'Financial and tax due diligence prior to investment or restructuring',
+              'Agreed-Upon Procedures (AUP) for specific accounts or contractual covenants',
+              'Physical inventory/fixed-asset count & tax-compliant inventory destruction certification',
+              'Special-purpose reviews requested by shareholders, lenders, or regulators'
+            ],
+            deliverTitle: 'Key Deliverables',
+            deliver: [
+              'Factual Findings Report under TSRS 4400',
+              'Executive Due Diligence Risk & Valuation Findings Summary',
+              'Audit certification supporting Revenue Department tax write-off compliance',
+              'Actionable remediation recommendations'
+            ],
+            cta: 'Inquire About Special Audit →',
+            subject: 'บริการตรวจสอบพิเศษ'
+          }
+        },
+        tax: {
+          std: 'TFRS FOR NPAEs · REVENUE CODE ADVISORY',
+          th: {
+            title: 'บริการที่ปรึกษาด้านบัญชีและภาษีอากร (Accounting & Tax Advisory)',
+            desc: 'ให้คำปรึกษาเชิงลึกด้านการจัดทำบัญชีให้ถูกต้องตามมาตรฐานการรายงานทางการเงินและการวางแผนภาษีอากรอย่างถูกต้องตามประมวลรัษฎากร เพื่อลดความเสี่ยงด้านเบี้ยปรับและเงินเพิ่ม',
+            scopeTitle: 'ขอบเขตคำปรึกษาด้านบัญชีและภาษี',
+            scope: [
+              'ทบทวนการรับรู้รายได้–ค่าใช้จ่าย และความสอดคล้องตามมาตรฐาน TFRS for NPAEs',
+              'วิเคราะห์ประเด็นภาษีเงินได้นิติบุคคล (ภ.ง.ด. 50/51) และรายการบวกกลับทางภาษี',
+              'ตรวจสอบความครบถ้วนของภาษีมูลค่าเพิ่ม (ภ.พ. 30) และภาษีเงินได้หัก ณ ที่จ่าย',
+              'ประสานงานการวางแผนปิดงบและปรับปรุงรายการทางบัญชีร่วมกับสำนักงานบัญชี KD'
+            ],
+            deliverTitle: 'ผลลัพธ์ที่กิจการได้รับ',
+            deliver: [
+              'แนวทางปฏิบัติทางบัญชีและภาษีที่ชัดเจนสำหรับทีมงานภายในองค์กร',
+              'รายงานสรุปประเด็นความเสี่ยงทางภาษีและแนวทางแก้ไขอย่างถูกต้องตามกฎหมาย',
+              'ความพร้อมด้านข้อมูลก่อนเข้าสู่กระบวนการตรวจสอบงบการเงินประจำปี',
+              'การลดความเสี่ยงจากประเด็นภาษีต้องห้ามและภาษีย้อนหลัง'
+            ],
+            cta: 'ปรึกษาด้านบัญชีและภาษีอากร →',
+            subject: 'ที่ปรึกษาด้านบัญชีและภาษี'
+          },
+          en: {
+            title: 'Accounting Standards & Tax Advisory',
+            desc: 'Technical advisory on TFRS for NPAEs financial reporting compliance and corporate tax structuring under the Thai Revenue Code to minimize tax exposure.',
+            scopeTitle: 'Advisory Scope',
+            scope: [
+              'Accounting policy review and revenue/cost recognition alignment',
+              'Corporate income tax computation review (PND 50/51) and tax add-back analysis',
+              'VAT (PP 30) and Withholding Tax (PND 1/3/53/54) compliance diagnostics',
+              'Seamless year-end closing coordination with partner firm KD Accounting Office'
+            ],
+            deliverTitle: 'Client Outcomes',
+            deliver: [
+              'Clear accounting and tax treatment memos for finance teams',
+              'Tax risk assessment with lawful remediation guidance',
+              'Streamlined statutory audit readiness',
+              'Reduced exposure to non-deductible expenses and surcharges'
+            ],
+            cta: 'Request Tax & Accounting Advisory →',
+            subject: 'ที่ปรึกษาด้านบัญชีและภาษี'
+          }
+        },
+        consulting: {
+          std: 'COSO INTERNAL CONTROL & MANAGEMENT CONSULTING',
+          th: {
+            title: 'บริการที่ปรึกษาด้านการบริหารจัดการและควบคุมภายใน',
+            desc: 'ให้คำปรึกษาในการวางโครงสร้างระบบงานบัญชี–การเงิน การควบคุมภายในตามแนวทาง COSO และการปรับปรุงกระบวนการบริหารจัดการเพื่อเพิ่มประสิทธิภาพการดำเนินงานอย่างต่อเนื่อง',
+            scopeTitle: 'ขอบเขตที่ปรึกษาด้านการบริหารจัดการ',
+            scope: [
+              'ออกแบบระบบควบคุมภายในและสายงานอนุมัติเอกสารรับ–จ่ายเพื่อป้องกันการรั่วไหล',
+              'ปรับปรุงกระบวนการปิดบัญชีประจำเดือนให้รวดเร็วและให้ข้อมูลผู้บริหารได้ทันเวลา',
+              'วางผังบัญชี (Chart of Accounts) และขั้นตอนการจัดเก็บเอกสารประกอบการลงบัญชี',
+              'ให้คำปรึกษาแก้ไขปัญหาเฉพาะหน้าด้านการบริหารเงินทุนหมุนเวียนและต้นทุน'
+            ],
+            deliverTitle: 'เอกสารส่งมอบและคุณค่าเชิงบริหาร',
+            deliver: [
+              'ผังขั้นตอนการปฏิบัติงานด้านบัญชีและการควบคุมภายใน (SOP & Flowchart)',
+              'รายงานวินิจฉัยจุดอ่อนของการควบคุมภายในพร้อมแนวทางปรับปรุงที่ใช้ได้จริง',
+              'โครงสร้างรายงานผู้บริหาร (Management Reporting) ที่อ่านง่ายและแม่นยำ',
+              'รากฐานระบบการเงินที่พร้อมรองรับการขยายตัวของกิจการในอนาคต'
+            ],
+            cta: 'ปรึกษาวางระบบและควบคุมภายใน →',
+            subject: 'ที่ปรึกษาด้านการบริหารจัดการ'
+          },
+          en: {
+            title: 'Management Consulting & Internal Control Design',
+            desc: 'Practical advisory on internal control architecture (COSO framework), month-end closing acceleration, and finance process optimization for sustainable business growth.',
+            scopeTitle: 'Consulting Scope',
+            scope: [
+              'Internal control design and authorization matrices for cash, procurement, and inventory',
+              'Month-end financial closing workflow optimization',
+              'Chart of Accounts design and audit-trail documentation standards',
+              'Working-capital and cost-structure advisory for SME leadership'
+            ],
+            deliverTitle: 'Key Deliverables',
+            deliver: [
+              'Accounting Standard Operating Procedures (SOPs) and approval matrices',
+              'Internal control diagnostic report and implementation roadmap',
+              'Executive financial reporting templates',
+              'Scalable financial governance ready for future expansion'
+            ],
+            cta: 'Request Management Consulting →',
+            subject: 'ที่ปรึกษาด้านการบริหารจัดการ'
+          }
+        }
+      };
+
+      var activeServiceTab = 'audit';
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-service-tab]'));
+      var tabPanel = document.getElementById('service-tab-panel');
+      var contactSubject = document.getElementById('contact-subject');
+      var contactMsg = document.getElementById('contact-message');
+      var contactFormCard = document.getElementById('contact-form-card');
+      var contactSection = document.getElementById('contact');
+
+      function highlightFormCard() {
+        if (!contactFormCard) return;
+        contactFormCard.classList.remove('is-highlighted');
+        void contactFormCard.offsetWidth;
+        contactFormCard.classList.add('is-highlighted');
+        setTimeout(function () { contactFormCard.classList.remove('is-highlighted'); }, 2200);
+      }
+
+      function renderServiceTab() {
+        if (!tabPanel) return;
+        var def = SERVICE_TABS[activeServiceTab] || SERVICE_TABS.audit;
+        var data = def[currentLang] || def.th;
+
+        tabPanel.innerHTML = [
+          '<div class="tab-panel-head">',
+          '  <div>',
+          '    <span class="tab-std-badge">' + def.std + '</span>',
+          '    <h3 class="tab-panel-title">' + data.title + '</h3>',
+          '    <p class="tab-panel-desc">' + data.desc + '</p>',
+          '  </div>',
+          '  <button type="button" class="btn btn-gold" id="tab-request-btn">' + data.cta + '</button>',
+          '</div>',
+          '<div class="tab-columns">',
+          '  <div class="tab-box">',
+          '    <h4>' + data.scopeTitle + '</h4>',
+          '    <ul class="tab-checklist">' + data.scope.map(function (item) {
+                 return '<li><span class="tab-check-mark" aria-hidden="true">✓</span><span>' + item + '</span></li>';
+               }).join('') + '</ul>',
+          '  </div>',
+          '  <div class="tab-box">',
+          '    <h4>' + data.deliverTitle + '</h4>',
+          '    <ul class="tab-checklist">' + data.deliver.map(function (item) {
+                 return '<li><span class="tab-check-mark" aria-hidden="true">✓</span><span>' + item + '</span></li>';
+               }).join('') + '</ul>',
+          '  </div>',
+          '</div>'
+        ].join('');
+
+        var reqBtn = document.getElementById('tab-request-btn');
+        if (reqBtn) {
+          reqBtn.addEventListener('click', function () {
+            if (contactSubject) contactSubject.value = data.subject;
+            if (contactSection) contactSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            setTimeout(highlightFormCard, 380);
+          });
+        }
+      }
+
+      function setServiceTab(key) {
+        activeServiceTab = key;
+        tabBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-service-tab') === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderServiceTab();
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setServiceTab(btn.getAttribute('data-service-tab'));
+        });
+      });
+
+      var jumpTriggers = Array.prototype.slice.call(document.querySelectorAll('[data-jump-service]'));
+      jumpTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
+          var key = trigger.getAttribute('data-jump-service');
+          if (key && SERVICE_TABS[key]) {
+            e.preventDefault();
+            setServiceTab(key);
+            var sec = document.getElementById('services');
+            if (sec) sec.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          }
+        });
+      });
+
+      renderServiceTab();
+
+      /* ----------------------------------------------------------------------
+         5. Interactive CPA Audit Fee Estimator
+         ---------------------------------------------------------------------- */
+      var REV_TIERS = [
+        { labelTh: 'งบเปล่า / ไม่มีรายได้', labelEn: 'Dormant / Zero Revenue', min: 6500, max: 9500, tier: 'Dormant Audit' },
+        { labelTh: 'ไม่เกิน 5 ล้านบาท', labelEn: 'Up to 5M THB', min: 10000, max: 15000, tier: 'Standard SME Audit' },
+        { labelTh: '5 – 20 ล้านบาท', labelEn: '5 – 20M THB', min: 16000, max: 24000, tier: 'Growth Corporate Audit' },
+        { labelTh: '20 – 50 ล้านบาท', labelEn: '20 – 50M THB', min: 25000, max: 38000, tier: 'Comprehensive Audit' },
+        { labelTh: '50 – 100 ล้านบาท', labelEn: '50 – 100M THB', min: 40000, max: 60000, tier: 'Enterprise Audit' },
+        { labelTh: 'มากกว่า 100 ล้านบาท', labelEn: 'Over 100M THB', min: 65000, max: 95000, tier: 'Tailored Engagement' }
+      ];
+
+      var auditEstState = {
+        entity: 'company',
+        revIdx: 2,
+        addons: {
+          inventory: false,
+          boi: false,
+          english: false,
+          kd_partner: false
+        }
+      };
+
+      var entityBtns = Array.prototype.slice.call(document.querySelectorAll('[data-entity]'));
+      var revSlider = document.getElementById('rev-slider');
+      var revChips = Array.prototype.slice.call(document.querySelectorAll('[data-rev-idx]'));
+      var revDisplay = document.getElementById('rev-display');
+      var auditAddonBtns = Array.prototype.slice.call(document.querySelectorAll('[data-audit-addon]'));
+      var auditTierBadge = document.getElementById('audit-tier-badge');
+      var auditPriceOut = document.getElementById('audit-price-output');
+      var auditIncludesList = document.getElementById('audit-includes-list');
+      var auditSendBtn = document.getElementById('audit-send-quote');
+
+      function formatTHB(n) {
+        return '฿' + n.toLocaleString('en-US');
+      }
+
+      function computeAuditFee() {
+        var base = REV_TIERS[auditEstState.revIdx] || REV_TIERS[2];
+        var min = base.min;
+        var max = base.max;
+
+        if (auditEstState.entity === 'lp') {
+          min = Math.round((min * 0.85) / 500) * 500;
+          max = Math.round((max * 0.85) / 500) * 500;
+        } else if (auditEstState.entity === 'npo') {
+          min += 2000;
+          max += 4000;
+        }
+
+        if (auditEstState.addons.inventory) {
+          min += 3000;
+          max += 6000;
+        }
+        if (auditEstState.addons.boi) {
+          min += 5000;
+          max += 10000;
+        }
+        if (auditEstState.addons.english) {
+          min += 3000;
+          max += 5000;
+        }
+
+        return {
+          min: min,
+          max: max,
+          tier: base.tier,
+          revLabel: currentLang === 'en' ? base.labelEn : base.labelTh
+        };
+      }
+
+      function renderAuditEstimator() {
+        var res = computeAuditFee();
+        if (revDisplay) revDisplay.textContent = res.revLabel;
+        if (auditTierBadge) auditTierBadge.textContent = res.tier;
+
+        revChips.forEach(function (chip) {
+          chip.classList.toggle('is-selected', parseInt(chip.getAttribute('data-rev-idx'), 10) === auditEstState.revIdx);
+        });
+
+        var unit = currentLang === 'en' ? '/ year' : '/ ปี';
+        if (auditPriceOut) {
+          auditPriceOut.innerHTML = formatTHB(res.min) + ' – ' + formatTHB(res.max) + ' <span class="est-price-unit">' + unit + '</span>';
+        }
+
+        if (auditIncludesList) {
+          var list = currentLang === 'en'
+            ? [
+                'Signed Independent Auditor’s Report by CPA under TSA',
+                'Statutory Financial Statements & Notes (TFRS for NPAEs)',
+                'Management Letter with internal control observations'
+              ]
+            : [
+                'รายงานของผู้สอบบัญชีรับอนุญาต (CPA) ตามมาตรฐานการสอบบัญชี (TSA)',
+                'งบการเงินและหมายเหตุประกอบงบการเงินฉบับตรวจสอบรับรองแล้ว',
+                'ข้อเสนอแนะระบบควบคุมภายใน (Management Letter)'
+              ];
+
+          if (auditEstState.addons.inventory) {
+            list.push(currentLang === 'en'
+              ? 'Year-end physical inventory count observation & valuation audit'
+              : 'การเข้าสังเกตการณ์ตรวจนับสินค้าคงเหลือ ณ วันสิ้นงวดบัญชี');
+          }
+          if (auditEstState.addons.boi) {
+            list.push(currentLang === 'en'
+              ? 'BOI promoted vs. non-promoted operation audit & verification'
+              : 'ตรวจสอบแยกกิจการ BOI และ Non-BOI ตามเงื่อนไขบัตรส่งเสริม');
+          }
+          if (auditEstState.addons.english) {
+            list.push(currentLang === 'en'
+              ? 'Bilingual Thai & English financial statements and audit report'
+              : 'จัดทำงบการเงินและรายงานผู้สอบบัญชีฉบับภาษาอังกฤษ');
+          }
+          if (auditEstState.addons.kd_partner) {
+            list.push(currentLang === 'en'
+              ? 'Direct working-paper coordination with KD Accounting Office'
+              : 'ประสานงานกระดาษทำการปิดงบโดยตรงกับสำนักงานบัญชี KD');
+          }
+
+          auditIncludesList.innerHTML = list.map(function (t) {
+            return '<li><span class="est-check-dot" aria-hidden="true">✓</span><span>' + t + '</span></li>';
+          }).join('');
+        }
+      }
+
+      entityBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          auditEstState.entity = btn.getAttribute('data-entity');
+          entityBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-selected', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          renderAuditEstimator();
+        });
+      });
+
+      if (revSlider) {
+        revSlider.addEventListener('input', function () {
+          auditEstState.revIdx = parseInt(revSlider.value, 10) || 0;
+          renderAuditEstimator();
+        });
+      }
+
+      revChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var idx = parseInt(chip.getAttribute('data-rev-idx'), 10) || 0;
+          auditEstState.revIdx = idx;
+          if (revSlider) revSlider.value = String(idx);
+          renderAuditEstimator();
+        });
+      });
+
+      auditAddonBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-audit-addon');
+          auditEstState.addons[key] = !auditEstState.addons[key];
+          btn.classList.toggle('is-selected', auditEstState.addons[key]);
+          btn.setAttribute('aria-pressed', auditEstState.addons[key] ? 'true' : 'false');
+          renderAuditEstimator();
+        });
+      });
+
+      if (auditSendBtn) {
+        auditSendBtn.addEventListener('click', function () {
+          var res = computeAuditFee();
+          var entNames = {
+            lp: 'ห้างหุ้นส่วนจำกัด (หจก.)',
+            company: 'บริษัทจำกัด (บจก.)',
+            npo: 'มูลนิธิ / สมาคม / นิติบุคคลอื่น'
+          };
+          var addons = [];
+          if (auditEstState.addons.inventory) addons.push('มีสินค้าคงเหลือ (สังเกตการณ์ตรวจนับ)');
+          if (auditEstState.addons.boi) addons.push('กิจการได้รับสิทธิ BOI');
+          if (auditEstState.addons.english) addons.push('ต้องการงบการเงินฉบับภาษาอังกฤษ');
+          if (auditEstState.addons.kd_partner) addons.push('จัดทำบัญชีโดยสำนักงานบัญชี KD');
+
+          if (contactSubject) contactSubject.value = 'ขอใบเสนอราคาบริการตรวจสอบบัญชีประจำปี (CPA)';
+          if (contactMsg) {
+            contactMsg.value = [
+              'ขอใบเสนอราคาบริการตรวจสอบบัญชี (KCA Audit Office) ตามรายละเอียด:',
+              '- ประเภทนิติบุคคล: ' + (entNames[auditEstState.entity] || 'บริษัทจำกัด'),
+              '- ระดับรายได้รวมประจำปี: ' + REV_TIERS[auditEstState.revIdx].labelTh,
+              '- ปัจจัยเพิ่มเติม: ' + (addons.length ? addons.join(', ') : 'ไม่มี'),
+              '- ช่วงค่าธรรมเนียมประมาณการ: ' + res.tier + ' (' + formatTHB(res.min) + ' – ' + formatTHB(res.max) + ' / ปี)'
+            ].join('\n');
+          }
+          if (contactSection) contactSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          setTimeout(function () {
+            highlightFormCard();
+            var nf = document.getElementById('contact-name');
+            if (nf) nf.focus({ preventScroll: true });
+          }, 420);
+        });
+      }
+
+      renderAuditEstimator();
+
+      /* ----------------------------------------------------------------------
+         6. Bilingual TH / EN Switcher
+         ---------------------------------------------------------------------- */
+      var I18N_DICT = {
+        th: {
+          brandSubtitle: 'สำนักงาน สอบบัญชี KCA',
+          navHome: 'หน้าแรก',
+          navAbout: 'เกี่ยวกับ KCA',
+          navServices: 'บริการสอบบัญชี',
+          navSectors: 'กลุ่มธุรกิจ',
+          navQuality: 'มาตรฐานคุณภาพ',
+          navContact: 'ติดต่อเรา',
+          navEstimator: 'ประเมินค่าสอบบัญชี',
+          navPartnerKD: 'สำนักงานบัญชี KD ↗',
+          navCta: 'ประเมินค่าสอบบัญชี →',
+          heroBadge: 'KCA AUDIT & ASSURANCE · จดทะเบียนนิติบุคคลตั้งแต่ พ.ศ. 2539',
+          heroTitle1: 'สำนักงาน สอบบัญชี KCA',
+          heroSub1: 'บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด ให้บริการตรวจสอบงบการเงินตามมาตรฐานการสอบบัญชี (TSA) ภายใต้กฎหมายไทยที่สอดคล้องกับมาตรฐานสากล (ISA) ด้วยความเป็นอิสระ เที่ยงธรรม และจรรยาบรรณแห่งวิชาชีพ',
+          heroCtaPrimary: 'ประเมินค่าธรรมเนียมสอบบัญชี →',
+          heroCtaSecondary: 'ขอบเขตบริการสอบบัญชี',
+          heroTitle2: 'ความเชื่อมั่นทางการเงิน<br>ที่ตรวจสอบได้',
+          heroSub2: 'ด้วยประสบการณ์ตั้งแต่ปี พ.ศ. 2539 สำนักงาน สอบบัญชี KCA ให้บริการคุณภาพระดับมาตรฐานวิชาชีพแก่บริษัทจำกัด ห้างหุ้นส่วนจำกัด องค์กรไม่แสวงหากำไร และนิติบุคคลทุกขนาด พร้อมบูรณาการความร่วมมืออย่างเป็นระบบกับพันธมิตรด้านงานบัญชี',
+          heroCtaQuality: 'มาตรฐานคุณภาพ TSQM →',
+          heroCtaContact: 'ติดต่อทีมผู้สอบบัญชี',
+          partnerKdBtn: 'เข้าชมเว็บไซต์สำนักงานบัญชี เคดี แอ็คเคาน์ติ้ง →',
+          card1Title: 'บริการตรวจสอบบัญชี',
+          card1Desc: 'ตรวจสอบและรับรองงบการเงินประจำปีโดยผู้สอบบัญชีรับอนุญาต (CPA) ตามมาตรฐาน TSA',
+          card2Title: 'บริการตรวจสอบพิเศษ',
+          card2Desc: 'Due Diligence ตรวจสอบตามวิธีการที่ตกลงร่วมกัน ตรวจนับสินค้าคงเหลือและทำลายสินค้า',
+          card3Title: 'ที่ปรึกษาด้านบัญชีและภาษี',
+          card3Desc: 'ให้คำปรึกษาการปฏิบัติตามมาตรฐาน TFRS for NPAEs และโครงสร้างภาษีตามประมวลรัษฎากร',
+          card4Title: 'ที่ปรึกษาด้านการบริหารจัดการ',
+          card4Desc: 'วางระบบควบคุมภายในและแก้ปัญหาด้านการบริหารงานบัญชี–การเงินเพื่อความยั่งยืนขององค์กร',
+          cardMore: 'ดูรายละเอียด →',
+          aboutTitle: 'องค์กรวิชาชีพด้านการสอบบัญชีและที่ปรึกษา<br>ที่ดำเนินงานมากว่า 30 ปี',
+          servicesTitle: 'บริการวิชาชีพสอบบัญชีและที่ปรึกษา',
+          servicesDesc: 'เลือกหมวดหมู่บริการเพื่อศึกษาขอบเขตการปฏิบัติงาน มาตรฐานอ้างอิง และเอกสารส่งมอบสำคัญในแต่ละประเภทงาน',
+          servicesCta: 'ประเมินค่าธรรมเนียม →',
+          sectorsTitle: 'ประเภทนิติบุคคลและกลุ่มอุตสาหกรรมที่ให้บริการ',
+          estTitle: 'ประเมินค่าธรรมเนียมสอบบัญชีประจำปีเบื้องต้น',
+          estStep1: 'ประเภทนิติบุคคล',
+          estStep2: 'ระดับรายได้รวมประจำปี (โดยประมาณ)',
+          estStep3: 'ปัจจัยและขอบเขตงานเพิ่มเติม',
+          estOutLabel: 'ค่าธรรมเนียมสอบบัญชีประจำปีประมาณการ',
+          estSendQuote: 'ส่งข้อมูลนี้เพื่อขอใบเสนอราคาสอบบัญชี →',
+          qualTitle: 'กระบวนการสอบบัญชี 5 ขั้นตอน<br>และมาตรฐานการบริหารคุณภาพ (TSQM)',
+          tsqmTitle: 'นโยบายคุณภาพงานสอบบัญชีและคู่มือเตรียมความพร้อม',
+          tsqmBtn: 'เปิดคู่มือเตรียมเอกสารรับการตรวจบัญชี (Checklist) →',
+          insightsTitle: 'เรื่องน่ารู้ด้านการสอบบัญชีและอัปเดตล่าสุด',
+          ctaBannerTitle: 'ต้องการปรึกษาด้านการตรวจสอบบัญชี?',
+          ctaBannerBtn: 'นัดหมายปรึกษาฝ่ายสอบบัญชี →',
+          formTitle: 'แบบฟอร์มติดต่อและขอใบเสนอราคางานสอบบัญชี',
+          floatTrigger: 'ติดต่อฝ่ายสอบบัญชี'
+        },
+        en: {
+          brandSubtitle: 'KCA Auditing & Advisory',
+          navHome: 'Home',
+          navAbout: 'About KCA',
+          navServices: 'Audit Services',
+          navSectors: 'Sectors',
+          navQuality: 'Quality Policy',
+          navContact: 'Contact',
+          navEstimator: 'Fee Estimator',
+          navPartnerKD: 'KD Accounting ↗',
+          navCta: 'Audit Fee Estimator →',
+          heroBadge: 'KCA AUDIT & ASSURANCE · INCORPORATED SINCE 1996',
+          heroTitle1: 'KCA Audit Office',
+          heroSub1: 'KCA Accounting and Management Consultants Co., Ltd. delivers statutory financial statement audits under Thai Standards on Auditing (TSA), aligned with International Standards on Auditing (ISA), with strict independence and professional ethics.',
+          heroCtaPrimary: 'Estimate Audit Fee →',
+          heroCtaSecondary: 'Explore Audit Services',
+          heroTitle2: 'Assurance Built on Independent Integrity',
+          heroSub2: 'Operating since 1996, KCA Audit Office provides consistent, rigorous audit and advisory services to limited companies, partnerships, foundations, and diverse Thai enterprises in coordination with partner firm KD Accounting Office.',
+          heroCtaQuality: 'TSQM Quality Framework →',
+          heroCtaContact: 'Contact Audit Team',
+          partnerKdBtn: 'Visit KD Accounting Office →',
+          card1Title: 'Statutory Audit Service',
+          card1Desc: 'Annual statutory financial statement audits certified by CPAs under TSA standards.',
+          card2Title: 'Special Audit Service',
+          card2Desc: 'Financial due diligence, agreed-upon procedures, inventory counts, and certified destruction.',
+          card3Title: 'Accounting & Tax Advisory',
+          card3Desc: 'Technical guidance on TFRS for NPAEs reporting and Thai Revenue Code compliance.',
+          card4Title: 'Management Consulting',
+          card4Desc: 'Internal control architecture (COSO) and finance workflow optimization.',
+          cardMore: 'View Scope →',
+          aboutTitle: 'Trusted Audit & Management Advisory<br>Operating Since 1996 (30+ Years)',
+          servicesTitle: 'Professional Audit & Advisory Services',
+          servicesDesc: 'Select a service category to inspect the exact standards, scope of work, and key client deliverables.',
+          servicesCta: 'Estimate Audit Fee →',
+          sectorsTitle: 'Client Entities & Industry Sectors Served',
+          estTitle: 'Interactive Annual CPA Audit Fee Estimator',
+          estStep1: 'Legal Entity Type',
+          estStep2: 'Estimated Annual Revenue Scale',
+          estStep3: 'Additional Scope & Complexity',
+          estOutLabel: 'Estimated Annual Statutory Audit Fee',
+          estSendQuote: 'Submit Estimate for Formal Audit Proposal →',
+          qualTitle: '5-Stage Audit Methodology &<br>Quality Management (TSQM)',
+          tsqmTitle: 'Audit Quality Policy & Year-End Readiness Checklist',
+          tsqmBtn: 'Open Year-End Audit Readiness Checklist →',
+          insightsTitle: 'Audit Insights & Partner Network Updates',
+          ctaBannerTitle: 'Looking for Independent Audit Consultation?',
+          ctaBannerBtn: 'Schedule Consultation →',
+          formTitle: 'Audit Proposal & Consultation Request Form',
+          floatTrigger: 'Contact Audit Team'
+        }
+      };
+
+      var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
+      function applyLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'th';
+        document.documentElement.lang = currentLang;
+        var dict = I18N_DICT[currentLang];
+        Array.prototype.slice.call(document.querySelectorAll('[data-i18n]')).forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            if (dict[key].indexOf('<br>') !== -1) el.innerHTML = dict[key];
+            else el.textContent = dict[key];
+          }
+        });
+        langBtns.forEach(function (b) {
+          var active = b.getAttribute('data-lang') === currentLang;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        renderServiceTab();
+        renderAuditEstimator();
+      }
+
+      langBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      /* Sync Facebook Page Plugin width cleanly to container width on narrow mobile viewports */
+      (function syncPartnerIframeWidth() {
+        var fbIframe = document.getElementById('partner-fb-iframe');
+        if (!fbIframe || !fbIframe.parentElement) return;
+        var containerW = Math.floor(fbIframe.parentElement.getBoundingClientRect().width);
+        if (containerW > 180 && containerW < 340) {
+          var targetW = Math.max(260, Math.min(300, containerW - 16));
+          fbIframe.setAttribute('src', fbIframe.getAttribute('src').replace(/width=\d+/, 'width=' + targetW));
+        }
+      })();
+
+      /* ----------------------------------------------------------------------
+         7. Modals: Audit Readiness Checklist & Article Reader
+         ---------------------------------------------------------------------- */
+      var lastModalFocus = null;
+      var checklistBackdrop = document.getElementById('checklist-modal-backdrop');
+      var openChecklistBtn = document.getElementById('open-checklist-btn');
+      var closeChecklistBtn = document.getElementById('checklist-modal-close');
+      var checklistContactBtn = document.getElementById('checklist-contact-btn');
+      var checklistPrintBtn = document.getElementById('checklist-print-btn');
+      var chkBoxes = Array.prototype.slice.call(document.querySelectorAll('.audit-chk'));
+      var chkLabel = document.getElementById('checklist-progress-label');
+      var chkFill = document.getElementById('checklist-progress-fill');
+
+      function updateChecklistProgress() {
+        var checked = chkBoxes.filter(function (c) { return c.checked; }).length;
+        var total = chkBoxes.length || 1;
+        if (chkLabel) chkLabel.textContent = checked + ' / ' + total + ' รายการ';
+        if (chkFill) chkFill.style.width = Math.round((checked / total) * 100) + '%';
+      }
+
+      chkBoxes.forEach(function (chk) { chk.addEventListener('change', updateChecklistProgress); });
+
+      function setModalOpen(backdrop, open, focusTarget) {
+        if (!backdrop) return;
+        if (open) {
+          lastModalFocus = document.activeElement;
+          backdrop.classList.add('is-open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('modal-open');
+          if (focusTarget) setTimeout(function () { focusTarget.focus(); }, 50);
+        } else {
+          if (backdrop.contains(document.activeElement)) {
+            if (lastModalFocus && lastModalFocus.focus) lastModalFocus.focus();
+            else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          }
+          backdrop.classList.remove('is-open');
+          backdrop.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('modal-open');
+        }
+      }
+
+      if (openChecklistBtn) {
+        openChecklistBtn.addEventListener('click', function () {
+          setModalOpen(checklistBackdrop, true, closeChecklistBtn);
+        });
+      }
+      if (closeChecklistBtn) {
+        closeChecklistBtn.addEventListener('click', function () {
+          setModalOpen(checklistBackdrop, false);
+        });
+      }
+      if (checklistContactBtn) {
+        checklistContactBtn.addEventListener('click', function () {
+          setModalOpen(checklistBackdrop, false);
+        });
+      }
+      if (checklistPrintBtn) {
+        checklistPrintBtn.addEventListener('click', function () { window.print(); });
+      }
+      if (checklistBackdrop) {
+        checklistBackdrop.addEventListener('click', function (e) {
+          if (e.target === checklistBackdrop) setModalOpen(checklistBackdrop, false);
+        });
+      }
+
+      var ARTICLES = [
+        {
+          tag: 'AUDIT GOVERNANCE',
+          title: 'ความแตกต่างระหว่างผู้ทำบัญชี (CPD) และผู้สอบบัญชีรับอนุญาต (CPA) ตามกฎหมายไทย',
+          paragraphs: [
+            'ตามพระราชบัญญัติการบัญชี พ.ศ. 2543 นิติบุคคลมีหน้าที่จัดให้มีผู้ทำบัญชีที่ขึ้นทะเบียนถูกต้อง (CPD) เป็นผู้รับผิดชอบในการบันทึกบัญชีและจัดทำงบการเงิน จากนั้นจึงต้องจัดให้มีผู้สอบบัญชีรับอนุญาต (CPA) ซึ่งเป็นบุคคลภายนอกที่เป็นอิสระเข้าตรวจสอบและแสดงความเห็นต่องบการเงินดังกล่าว',
+            'หลักความเป็นอิสระนี้ห้ามมิให้ผู้ทำบัญชีและผู้สอบบัญชีเป็นบุคคลเดียวกันสำหรับงบการเงินชุดเดียวกัน เพื่อให้ผู้ถือหุ้น สถาบันการเงิน คู่ค้า และกรมสรรพากรเชื่อมั่นได้ว่างบการเงินแสดงฐานะการเงินและผลการดำเนินงานโดยถูกต้องตามที่ควรในสาระสำคัญ',
+            'ด้วยแนวทางธรรมาภิบาลนี้ สำนักงานบัญชี เคดี แอ็คเคาน์ติ้ง จึงดูแลงานจัดทำบัญชีและยื่นภาษีรายเดือน ในขณะที่ สำนักงาน สอบบัญชี KCA ทำหน้าที่ประสานงานตรวจสอบและรับรองงบการเงินอย่างเป็นอิสระและมีมาตรฐาน'
+          ]
+        },
+        {
+          tag: 'YEAR-END PREPARATION',
+          title: 'รายการเอกสารสำคัญที่นิติบุคคลควรจัดเตรียมก่อนปิดงบการเงินและตรวจนับสินค้าคงเหลือ',
+          paragraphs: [
+            'การเตรียมความพร้อมล่วงหน้าก่อนวันสิ้นรอบระยะเวลาบัญชีช่วยให้การตรวจสอบบัญชีเป็นไปอย่างราบรื่นและลดข้อผิดพลาดในการปิดงบการเงิน โดยเฉพาะรายการที่มีความสำคัญสูง ได้แก่ เงินสดและเงินฝากธนาคาร สินค้าคงเหลือ ลูกหนี้–เจ้าหนี้ และทรัพย์สินถาวร',
+            'สำหรับกิจการที่มีสินค้าคงเหลือ ควรจัดทำรายงานสินค้าคงเหลือ (Stock Card / Inventory Report) ให้เรียบร้อย พร้อมแจ้งกำหนดการตรวจนับสินค้าล่วงหน้าเพื่อให้ทีมผู้สอบบัญชีเข้าร่วมสังเกตการณ์ตรวจนับ ณ วันสิ้นปีได้อย่างถูกต้อง',
+            'ท่านสามารถเปิดดูและตรวจสอบความครบถ้วนของเอกสารล่วงหน้าได้จากเครื่องมือ Audit Readiness Checklist ในส่วนมาตรฐานคุณภาพ (TSQM) ของเว็บไซต์นี้'
+          ]
+        },
+        {
+          tag: 'STATUTORY COMPLIANCE',
+          title: 'กำหนดการประชุมใหญ่สามัญผู้ถือหุ้น (AGM) และการนำส่งงบการเงินผ่าน DBD e-Filing',
+          paragraphs: [
+            'สำหรับบริษัทจำกัดที่มีรอบระยะเวลาบัญชีสิ้นสุดวันที่ 31 ธันวาคม กฎหมายกำหนดให้จัดประชุมใหญ่สามัญผู้ถือหุ้น (AGM) เพื่ออนุมัติงบการเงินภายใน 4 เดือนนับแต่วันสิ้นรอบบัญชี (ภายในเดือนเมษายนของปีถัดไป)',
+            'ภายหลังจากที่ประชุมผู้ถือหุ้นอนุมัติงบการเงินแล้ว บริษัทต้องนำส่งงบการเงินต่อกรมพัฒนาธุรกิจการค้า (DBD) ผ่านระบบ DBD e-Filing ภายใน 1 เดือนนับแต่วันประชุมอนุมัติ และยื่นแบบแสดงรายการภาษีเงินได้นิติบุคคล (ภ.ง.ด. 50) ต่อกรมสรรพากรภายใน 150 วันนับแต่วันสิ้นรอบบัญชี',
+            'การวางแผนปิดบัญชีและส่งมอบเอกสารให้ผู้สอบบัญชีตั้งแต่ต้นปีช่วยให้บริษัทปฏิบัติตามกรอบเวลาของทั้งสองหน่วยงานได้ครบถ้วนโดยไม่มีเบี้ยปรับ'
+          ]
+        }
+      ];
+
+      var articleBackdrop = document.getElementById('article-modal-backdrop');
+      var articleTagEl = document.getElementById('article-modal-tag');
+      var articleTitleEl = document.getElementById('article-modal-title');
+      var articleBodyEl = document.getElementById('article-modal-body');
+      var articleCloseBtn = document.getElementById('article-modal-close');
+      var articleContactBtn = document.getElementById('article-contact-btn');
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-article-id]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.getAttribute('data-article-id'), 10) || 0;
+          var art = ARTICLES[idx] || ARTICLES[0];
+          if (articleTagEl) articleTagEl.textContent = art.tag;
+          if (articleTitleEl) articleTitleEl.textContent = art.title;
+          if (articleBodyEl) {
+            articleBodyEl.innerHTML = art.paragraphs.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+          }
+          setModalOpen(articleBackdrop, true, articleCloseBtn);
+        });
+      });
+
+      if (articleCloseBtn) articleCloseBtn.addEventListener('click', function () { setModalOpen(articleBackdrop, false); });
+      if (articleContactBtn) articleContactBtn.addEventListener('click', function () { setModalOpen(articleBackdrop, false); });
+      if (articleBackdrop) {
+        articleBackdrop.addEventListener('click', function (e) {
+          if (e.target === articleBackdrop) setModalOpen(articleBackdrop, false);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. Consultation Form Validation & Confirmation
+         ---------------------------------------------------------------------- */
+      var form = document.getElementById('consultation-form');
+      var formErr = document.getElementById('form-error');
+      var formConfirm = document.getElementById('form-confirmation');
+      var confirmSummary = document.getElementById('confirm-summary-text');
+      var copyBtn = document.getElementById('copy-quote-btn');
+      var mailtoBtn = document.getElementById('mailto-quote-btn');
+      var resetBtn = document.getElementById('reset-form-btn');
+      var toast = document.getElementById('toast');
+      var compiledMsg = '';
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        setTimeout(function () { toast.classList.remove('is-visible'); }, 2800);
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('contact-name').value || '').trim();
+          var comp = (document.getElementById('contact-company').value || '').trim();
+          var phone = (document.getElementById('contact-phone').value || '').trim();
+          var subj = (contactSubject && contactSubject.value) || 'บริการตรวจสอบบัญชี';
+          var msg = (contactMsg && contactMsg.value.trim()) || '-';
+
+          if (!name || !phone) {
+            if (formErr) {
+              formErr.textContent = 'กรุณาระบุ "ชื่อ–นามสกุล" และ "หมายเลขโทรศัพท์ หรือ LINE ID" เพื่อให้ฝ่ายสอบบัญชีติดต่อกลับ';
+              formErr.classList.add('is-visible');
+            }
+            return;
+          }
+          if (formErr) formErr.classList.remove('is-visible');
+
+          compiledMsg = [
+            'คำขอติดต่อฝ่ายสอบบัญชี — สำนักงาน สอบบัญชี KCA',
+            'ชื่อผู้ติดต่อ: ' + name,
+            'ชื่อนิติบุคคล: ' + (comp || '-'),
+            'หมายเลขโทรศัพท์ / LINE ID: ' + phone,
+            'หัวข้อบริการ: ' + subj,
+            'รายละเอียด:\n' + msg
+          ].join('\n');
+
+          if (confirmSummary) confirmSummary.textContent = compiledMsg;
+          if (mailtoBtn) {
+            mailtoBtn.setAttribute('href', 'mailto:customerkd.marketing@gmail.com?subject=' + encodeURIComponent('[KCA Audit] ' + subj + ' — ' + name) + '&body=' + encodeURIComponent(compiledMsg));
+          }
+          form.style.display = 'none';
+          if (formConfirm) formConfirm.classList.add('is-visible');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (!compiledMsg) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(compiledMsg).then(function () {
+              showToast('คัดลอกข้อความแล้ว สามารถส่งผ่าน LINE @kdaccounting ได้ทันที');
+            }).catch(function () {
+              showToast('กรุณาคัดลอกข้อความจากกล่องสรุปด้านบน');
+            });
+          } else {
+            showToast('กรุณาคัดลอกข้อความจากกล่องสรุปด้านบน');
+          }
+        });
+      }
+
+      if (resetBtn && form && formConfirm) {
+        resetBtn.addEventListener('click', function () {
+          form.reset();
+          formConfirm.classList.remove('is-visible');
+          form.style.display = 'block';
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         9. Floating Contact Widget & Global Escape Key
+         ---------------------------------------------------------------------- */
+      var floatingWidget = document.getElementById('floating-widget');
+      var floatingTrigger = document.getElementById('floating-trigger');
+      var floatingMenu = document.getElementById('floating-menu');
+
+      function setFloatingOpen(open) {
+        if (!floatingWidget) return;
+        floatingWidget.classList.toggle('is-open', open);
+        if (floatingTrigger) floatingTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (floatingMenu) floatingMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+
+      if (floatingTrigger) {
+        floatingTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setFloatingOpen(!floatingWidget.classList.contains('is-open'));
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (floatingWidget && floatingWidget.classList.contains('is-open') && !floatingWidget.contains(e.target)) {
+          setFloatingOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          setFloatingOpen(false);
+          setMobileDrawer(false);
+          setModalOpen(checklistBackdrop, false);
+          setModalOpen(articleBackdrop, false);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         10. Subtle Architectural Constellation Canvas in Hero
+         ---------------------------------------------------------------------- */
+      (function initHeroCanvas() {
+        var canvas = document.getElementById('kca-hero-canvas');
+        if (!canvas || prefersReducedMotion) return;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        var w = 0, h = 0, pts = [], rafId = null, vis = true;
+
+        function seed() {
+          var count = w < 768 ? 14 : 24;
+          pts = [];
+          for (var i = 0; i < count; i++) {
+            pts.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              vx: (Math.random() - 0.5) * 0.24,
+              vy: (Math.random() - 0.5) * 0.24,
+              r: Math.random() * 1.4 + 1,
+              gold: i % 3 === 0
+            });
+          }
+        }
+
+        function resize() {
+          var rect = canvas.parentElement.getBoundingClientRect();
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = Math.max(rect.width, 300);
+          h = Math.max(rect.height, 300);
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          seed();
+        }
+
+        function tick() {
+          if (!vis) { rafId = null; return; }
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < pts.length; i++) {
+            var a = pts[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 0 || a.x > w) a.vx *= -1;
+            if (a.y < 0 || a.y > h) a.vy *= -1;
+            for (var j = i + 1; j < pts.length; j++) {
+              var b = pts[j];
+              var dist = Math.hypot(a.x - b.x, a.y - b.y);
+              if (dist < 140) {
+                var alpha = (1 - dist / 140) * 0.16;
+                ctx.strokeStyle = (a.gold || b.gold) ? 'rgba(236, 172, 51, ' + alpha + ')' : 'rgba(255, 255, 255, ' + alpha + ')';
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+            ctx.fillStyle = a.gold ? 'rgba(243, 193, 93, 0.72)' : 'rgba(255, 255, 255, 0.42)';
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            vis = entries[0].isIntersecting;
+            if (vis && !rafId) rafId = requestAnimationFrame(tick);
+          }, { threshold: 0.01 }).observe(canvas.parentElement);
+        } else {
+          tick();
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
