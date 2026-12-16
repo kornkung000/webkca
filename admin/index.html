@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>KCA Admin · ระบบจัดการเว็บไซต์สำนักงาน สอบบัญชี KCA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233F'/%3E%3Crect x='10' y='12' width='44' height='20' rx='3' fill='%23FFFFFF'/%3E%3Ctext x='32' y='27' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='800' fill='%2316233F'%3EKCA%3C/text%3E%3Crect x='10' y='34' width='44' height='18' rx='3' fill='%23ECAC33'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='sans-serif' font-size='8.5' font-weight='800' fill='%2316233F'%3EADMIN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <main id="login-screen" class="login" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="logo-crest" aria-hidden="true">
+          <span class="crest-top">KCA</span>
+          <span class="crest-sub">ADMIN</span>
+        </span>
+        <div>
+          <strong>KCA Admin Dashboard</strong>
+          <small>ระบบจัดการข้อมูลเว็บไซต์สำนักงาน สอบบัญชี KCA</small>
+        </div>
+      </div>
+
+      <form id="login-form" class="stack" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field-label">GitHub Access Token</span>
+          <input id="login-token" type="password" placeholder="github_pat_…" spellcheck="false" required>
+          <span class="field-hint">ใช้ Fine-grained token ที่ให้สิทธิ์เฉพาะ repository ของ KCA (Contents: Read and write)</span>
+        </label>
+
+        <details class="advanced">
+          <summary>ตั้งค่า repository</summary>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">Repository</span>
+              <input id="login-repo" type="text" value="kornkung000/webkca" spellcheck="false">
+            </label>
+            <label class="field">
+              <span class="field-label">Branch</span>
+              <input id="login-branch" type="text" value="main" spellcheck="false">
+            </label>
+          </div>
+        </details>
+
+        <label class="check">
+          <input id="login-remember" type="checkbox">
+          <span>จำการเข้าสู่ระบบไว้ในเครื่องนี้ (ไม่แนะนำบนเครื่องสาธารณะ)</span>
+        </label>
+
+        <p id="login-error" class="alert alert--error" hidden></p>
+
+        <button type="submit" class="btn btn--primary btn--block" id="login-submit">เข้าสู่ระบบ</button>
+        <button type="button" class="btn btn--ghost btn--block" id="login-demo">ทดลองใช้โดยไม่เชื่อมต่อ GitHub</button>
+      </form>
+
+      <details class="help">
+        <summary>วิธีสร้าง Fine-grained Token (ทำครั้งเดียว)</summary>
+        <ol>
+          <li>เข้า GitHub → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
+          <li>Repository access: เลือก <b>Only select repositories</b> แล้วเลือก <b>kornkung000/webkca</b></li>
+          <li>Permissions → Repository permissions: <b>Contents = Read and write</b> (และแนะนำ <b>Pages = Read-only</b> เพื่อดูสถานะการเผยแพร่)</li>
+          <li>คัดลอก token มาวางด้านบน (token จะถูกเก็บเฉพาะในเบราว์เซอร์ของคุณและส่งตรงไปยัง api.github.com)</li>
+        </ol>
+      </details>
+    </div>
+  </main>
+
+  <!-- ===================== APP ===================== -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-crest" aria-hidden="true">
+          <span class="crest-top">KCA</span>
+          <span class="crest-sub">ADMIN</span>
+        </span>
+        <div>
+          <strong>KCA Admin</strong>
+          <small id="repo-label">—</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="เมนูจัดการเว็บไซต์ KCA">
+        <button type="button" data-view="overview">ภาพรวม</button>
+        <button type="button" data-view="announce">แถบประกาศ</button>
+        <button type="button" data-view="contact">ข้อมูลติดต่อ</button>
+        <button type="button" data-view="highlights">จุดเด่นองค์กร</button>
+        <button type="button" data-view="pricing">ราคาค่าสอบบัญชี</button>
+        <button type="button" data-view="articles">บทความวิชาชีพ</button>
+        <button type="button" data-view="faq">คำถามที่พบบ่อย</button>
+        <button type="button" data-view="checklist">Checklist เตรียมงบ</button>
+        <button type="button" data-view="seo">SEO &amp; Google Search</button>
+        <button type="button" data-view="history">ประวัติการแก้ไข</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user" id="user-box"></div>
+        <a class="btn btn--ghost-dark btn--sm btn--block" id="open-site" href="../" target="_blank" rel="noopener noreferrer">เปิดหน้าเว็บ KCA ↗</a>
+        <button type="button" class="btn btn--ghost-dark btn--sm btn--block" id="logout-btn">ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">ภาพรวม</h1>
+          <p id="view-sub" class="muted"></p>
+        </div>
+        <div class="topbar-actions">
+          <span id="deploy-chip" class="chip" hidden></span>
+          <span id="dirty-chip" class="chip chip--warn" hidden>ยังไม่ได้เผยแพร่</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="reload-btn" title="ดึงข้อมูลล่าสุดจาก GitHub">โหลดข้อมูลล่าสุด</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="discard-btn" disabled>ยกเลิกการแก้ไข</button>
+          <button type="button" class="btn btn--primary btn--sm" id="publish-btn" disabled>บันทึกและเผยแพร่</button>
+        </div>
+      </header>
+
+      <div id="notice-area"></div>
+      <section id="view" class="view" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <!-- ===================== PUBLISH DIALOG ===================== -->
+  <dialog id="publish-dialog" class="dialog">
+    <form method="dialog" id="publish-form" class="stack">
+      <h2>ยืนยันการเผยแพร่</h2>
+      <p class="muted">ไฟล์ข้อมูลที่จะอัปเดตบน GitHub:</p>
+      <ul id="publish-files" class="file-list"></ul>
+      <label class="field">
+        <span class="field-label">บันทึกการเปลี่ยนแปลง (แสดงในประวัติ)</span>
+        <input id="publish-message" type="text" maxlength="120">
+      </label>
+      <p id="publish-error" class="alert alert--error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--ghost" id="publish-cancel">ยกเลิก</button>
+        <button type="submit" class="btn btn--primary" id="publish-confirm" value="confirm">เผยแพร่เลย</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>
