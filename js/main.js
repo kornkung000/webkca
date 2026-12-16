@@ -42,12 +42,12 @@
     link.addEventListener('click', function () { setMobileDrawer(false); });
   });
 
-  var spyIds = ['home', 'about', 'services', 'sectors', 'quality', 'faq', 'contact'];
+  var spyIds = ['home', 'about', 'services', 'quality', 'portfolio', 'reviews', 'faq', 'contact'];
   if ('IntersectionObserver' in window) {
     var spyObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          var id = entry.target.id;
+          var id = entry.target.id === 'reviews' ? 'portfolio' : entry.target.id;
           navLinks.forEach(function (link) {
             link.classList.toggle('is-active', link.getAttribute('data-nav') === id);
           });
@@ -622,6 +622,7 @@
       navServices: 'บริการสอบบัญชี',
       navSectors: 'กลุ่มธุรกิจ',
       navQuality: 'มาตรฐานคุณภาพ',
+      navPortfolio: 'ผลงาน & รีวิว',
       navFaq: 'คำถามที่พบบ่อย',
       navContact: 'ติดต่อเรา',
       navEstimator: 'ประเมินค่าสอบบัญชี',
@@ -659,6 +660,8 @@
       qualTitle: 'กระบวนการสอบบัญชี 5 ขั้นตอน<br>และมาตรฐานการบริหารคุณภาพ (TSQM)',
       tsqmTitle: 'นโยบายคุณภาพงานสอบบัญชีและคู่มือเตรียมความพร้อม',
       tsqmBtn: 'เปิดคู่มือเตรียมเอกสารรับการตรวจบัญชี (Checklist) →',
+      portTitle: 'รวมผลงานและกรณีศึกษาด้านการสอบบัญชี',
+      revTitle: 'ความไว้วางใจและรีวิวจากผู้รับบริการ',
       insightsTitle: 'เรื่องน่ารู้ด้านการสอบบัญชีและปฏิทินกฎหมาย',
       faqTitle: 'คำถามที่พบบ่อยเกี่ยวกับการสอบบัญชี',
       ctaBannerTitle: 'ต้องการปรึกษาด้านการตรวจสอบบัญชี?',
@@ -673,6 +676,7 @@
       navServices: 'Audit Services',
       navSectors: 'Sectors',
       navQuality: 'Quality Policy',
+      navPortfolio: 'Work & Reviews',
       navFaq: 'FAQ',
       navContact: 'Contact',
       navEstimator: 'Fee Estimator',
@@ -710,6 +714,8 @@
       qualTitle: '5-Stage Audit Methodology &<br>Quality Management (TSQM)',
       tsqmTitle: 'Audit Quality Policy & Year-End Readiness Checklist',
       tsqmBtn: 'Open Year-End Audit Readiness Checklist →',
+      portTitle: 'Selected Audit Engagements & Case Studies',
+      revTitle: 'Client Trust & Verified Testimonials',
       insightsTitle: 'Audit Insights & Statutory Compliance Calendar',
       faqTitle: 'Frequently Asked Questions About Statutory Audits',
       ctaBannerTitle: 'Looking for Independent Audit Consultation?',
@@ -904,6 +910,33 @@
     });
   }
 
+  // Portfolio Category Filter
+  var activePortfolioFilter = 'all';
+  var portFiltersEl = document.getElementById('kca-portfolio-filters');
+  var portGridEl = document.getElementById('kca-portfolio-grid');
+
+  function applyPortfolioFilter() {
+    if (!portGridEl) return;
+    Array.prototype.forEach.call(portGridEl.querySelectorAll('.portfolio-card[data-category]'), function (card) {
+      var cat = card.getAttribute('data-category');
+      card.hidden = activePortfolioFilter !== 'all' && cat !== activePortfolioFilter;
+    });
+  }
+
+  if (portFiltersEl) {
+    portFiltersEl.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-port-filter]') : null;
+      if (!btn) return;
+      activePortfolioFilter = btn.getAttribute('data-port-filter') || 'all';
+      Array.prototype.forEach.call(portFiltersEl.querySelectorAll('[data-port-filter]'), function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      applyPortfolioFilter();
+    });
+  }
+
   /* ----------------------------------------------------------------------
      8. Consultation Form Validation & Confirmation
      ---------------------------------------------------------------------- */
@@ -1046,6 +1079,7 @@
   document.addEventListener('kca:site-data', function () {
     renderAuditEstimator();
     updateChecklistProgress();
+    applyPortfolioFilter();
   });
 
   /* ----------------------------------------------------------------------

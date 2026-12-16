@@ -11,11 +11,11 @@
 ## โครงสร้างโปรเจกต์
 
 ```text
-index.html        โครงสร้างหน้าเว็บหลัก, Metadata SEO, Schema JSON-LD และ FAQ
+index.html        โครงสร้างหน้าเว็บหลัก, ผลงาน, รีวิวลูกค้า, Metadata SEO, Schema JSON-LD และ FAQ
 css/style.css     ระบบออกแบบ Corporate Navy (#16233F) & Audit Gold (#ECAC33) และ Responsive
 js/site-data.js   อ่านข้อมูลจาก data/site.json มาแสดงผลบนหน้าเว็บแบบไดนามิก
-js/main.js        ระบบโต้ตอบ: เมนู, สไลด์ Hero, แท็บบริการ, ประเมินค่าสอบบัญชี, FAQ, ฟอร์มและ Modal
-data/site.json    ไฟล์ข้อมูลกลาง (SEO, ประกาศ, ติดต่อ, จุดเด่น, ราคา, บทความ, FAQ, Checklist)
+js/main.js        ระบบโต้ตอบ: เมนู, สไลด์ Hero, แท็บบริการ, ประเมินค่าสอบบัญชี, ตัวกรองผลงาน, FAQ, ฟอร์มและ Modal
+data/site.json    ไฟล์ข้อมูลกลาง (SEO, ประกาศ, ติดต่อ, จุดเด่น, ราคา, รวมผลงาน, รีวิวลูกค้า, บทความ, FAQ, Checklist)
 admin/            KCA Admin Dashboard (แยกอิสระจากหน้าเว็บหลักทั้งหมด)
 robots.txt        กำหนดสิทธิ์การไต่เว็บของ Search Engine (อนุญาตหน้าหลัก / ปิดกั้น /admin/)
 sitemap.xml       แผนผังเว็บไซต์สำหรับยื่นใน Google Search Console

@@ -253,6 +253,117 @@
     }).join('');
   }
 
+  /* ---------- Portfolio Case Studies ---------- */
+  function applyPortfolio(items) {
+    var gridEl = document.getElementById('kca-portfolio-grid');
+    if (!gridEl || !Array.isArray(items)) return;
+    var visible = items.filter(function (it) { return it && it.title && !it.hidden; });
+    window.KCA_PORTFOLIO = visible;
+
+    if (!visible.length) {
+      gridEl.innerHTML = '<div class="portfolio-card"><p class="portfolio-scope">อยู่ระหว่างอัปเดตข้อมูลกรณีศึกษาใหม่</p></div>';
+      return;
+    }
+
+    gridEl.innerHTML = visible.map(function (it) {
+      var cat = /^(audit|special|advisory)$/.test(it.category) ? it.category : 'audit';
+      return '<article class="portfolio-card reveal is-visible" data-category="' + escapeHtml(cat) + '">' +
+        '<div class="portfolio-card-top">' +
+          '<span class="portfolio-cat-badge">' + escapeHtml(it.categoryLabel || cat) + '</span>' +
+          (it.year ? '<span class="portfolio-year-pill">ปี ' + escapeHtml(it.year) + '</span>' : '') +
+        '</div>' +
+        '<div class="portfolio-meta-row">' +
+          '<span>' + escapeHtml(it.industry || '') + '</span>' +
+          (it.scale ? '<span>· ' + escapeHtml(it.scale) + '</span>' : '') +
+        '</div>' +
+        '<h3>' + escapeHtml(it.title) + '</h3>' +
+        '<p class="portfolio-scope">' + escapeHtml(it.scope || '') + '</p>' +
+        (it.outcome ? '<div class="portfolio-outcome"><strong>ผลลัพธ์สำคัญ:</strong> ' + escapeHtml(it.outcome) + '</div>' : '') +
+      '</article>';
+    }).join('');
+  }
+
+  /* ---------- Client Reviews ---------- */
+  function renderStars(n) {
+    var r = Math.max(1, Math.min(5, Math.round(Number(n) || 5)));
+    return '★★★★★'.slice(0, r) + '☆☆☆☆☆'.slice(0, 5 - r);
+  }
+
+  function applyReviews(rev) {
+    if (!rev || typeof rev !== 'object') return;
+    var noteEl = document.getElementById('kca-reviews-note');
+    if (noteEl && rev.note) noteEl.textContent = rev.note;
+
+    var items = Array.isArray(rev.items) ? rev.items : [];
+    var visible = items.filter(function (it) { return it && it.quote && !it.hidden; });
+
+    var summaryEl = document.getElementById('kca-reviews-summary');
+    if (summaryEl) {
+      var total = visible.length;
+      var sum = visible.reduce(function (acc, it) {
+        return acc + Math.max(1, Math.min(5, Number(it.rating) || 5));
+      }, 0);
+      var avg = total ? (sum / total).toFixed(1) : '5.0';
+      var verifiedCount = visible.filter(function (it) { return !!it.verified; }).length;
+
+      var scoreNumEl = summaryEl.querySelector('.reviews-score-num');
+      var starsEl = summaryEl.querySelector('.reviews-stars');
+      var metaEl = summaryEl.querySelector('.reviews-score-meta');
+      if (scoreNumEl) scoreNumEl.textContent = avg;
+      if (starsEl) {
+        starsEl.textContent = renderStars(Math.round(Number(avg)));
+        starsEl.setAttribute('aria-label', 'คะแนน ' + avg + ' เต็ม 5');
+      }
+      if (metaEl) {
+        metaEl.textContent = verifiedCount > 0
+          ? ('คะแนนเฉลี่ยจาก ' + total + ' ความคิดเห็น (ยืนยันผู้ใช้บริการจริงแล้ว ' + verifiedCount + ' รายการ)')
+          : ('คะแนนเฉลี่ยจาก ' + total + ' ความคิดเห็น · อัปเดตและยืนยันได้ผ่าน KCA Admin');
+      }
+
+      var gUrl = rev.googleReviewUrl && /^https:\/\//i.test(rev.googleReviewUrl) ? rev.googleReviewUrl : '';
+      var gBtn = summaryEl.querySelector('[data-kca="googleReviewBtn"]');
+      if (gBtn) {
+        if (gUrl) {
+          gBtn.setAttribute('href', gUrl);
+          gBtn.hidden = false;
+        } else {
+          gBtn.hidden = true;
+        }
+      }
+    }
+
+    var gridEl = document.getElementById('kca-reviews-grid');
+    if (!gridEl) return;
+    if (!visible.length) {
+      gridEl.innerHTML = '<div class="review-card"><p class="review-quote">กำลังรวบรวมความคิดเห็นจากผู้รับบริการเพิ่มเติม</p></div>';
+      return;
+    }
+
+    gridEl.innerHTML = visible.map(function (it) {
+      var r = Math.max(1, Math.min(5, Math.round(Number(it.rating) || 5)));
+      var isVerified = !!it.verified;
+      var badgeHtml = isVerified
+        ? '<span class="review-badge review-badge--verified">✓ ผู้ใช้บริการจริง</span>'
+        : '<span class="review-badge review-badge--sample">ตัวอย่างรีวิว (แก้ไขได้ใน Admin)</span>';
+      var companyLine = [it.company || '', it.dateLabel || ''].filter(Boolean).join(' · ');
+
+      return '<article class="review-card reveal is-visible">' +
+        '<div class="review-card-head">' +
+          '<div class="reviews-stars" aria-label="' + r + ' จาก 5 ดาว">' + renderStars(r) + '</div>' +
+          badgeHtml +
+        '</div>' +
+        '<blockquote class="review-quote">“' + escapeHtml(it.quote) + '”</blockquote>' +
+        '<div class="review-foot">' +
+          '<div>' +
+            '<div class="review-author">' + escapeHtml(it.author || 'ผู้รับบริการ') + '</div>' +
+            (companyLine ? '<div class="review-company">' + escapeHtml(companyLine) + '</div>' : '') +
+          '</div>' +
+          (it.service ? '<span class="review-service-pill">' + escapeHtml(it.service) + '</span>' : '') +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
   function apply(data) {
     if (!data || typeof data !== 'object') return;
     window.KCA_SITE = data;
@@ -263,6 +374,8 @@
       function () { applyAnnouncement(data.announcement); },
       function () { applyContact(data.contact); },
       function () { applyHighlights(data.highlights); },
+      function () { applyPortfolio(data.portfolio); },
+      function () { applyReviews(data.reviews); },
       function () { applyArticles(data.articles); },
       function () { applyFaq(data.faq); },
       function () { applyChecklist(data.checklist); }
