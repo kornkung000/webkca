@@ -1,16 +1,24 @@
 /* =========================================================================
-   KCA Admin Dashboard — GitHub Contents API Controller
-   ทำงานแยกจากหน้าเว็บหลักทั้งหมด: จัดการเฉพาะ data/site.json บน kornkung000/webkca
+   KCA Admin Dashboard — Self-Hosted Server API Controller
+   ทำงานแยกจากหน้าเว็บหลักทั้งหมด: จัดการเฉพาะข้อมูลเว็บไซต์ผ่าน backend/server.mjs
    ========================================================================= */
 (function () {
   'use strict';
 
-  var API = 'https://api.github.com';
   var FILES = {
-    site: { path: 'data/site.json', label: 'ข้อมูลเว็บไซต์ KCA', file: 'data/site.json' }
+    site: { label: 'ข้อมูลเว็บไซต์ KCA' }
   };
-  var STORE = { token: 'kca-admin-token', cfg: 'kca-admin-config', draft: 'kca-admin-draft' };
+  var PAGE_TITLE = document.title;
+  var DRAFT_KEY = 'kca-admin-draft';
   var TONES = [['info', 'น้ำเงิน (มาตรฐาน)'], ['promo', 'ทอง (โปรโมชัน / สำคัญ)'], ['warning', 'แดง (ด่วน / แจ้งเตือน)']];
+
+  var ROLES = [
+    ['owner', 'เจ้าของ', 'ทำได้ทุกอย่าง รวมถึงเพิ่มหรือลบพนักงาน'],
+    ['editor', 'ผู้แก้ไข', 'แก้ไขข้อมูลเว็บไซต์ KCA และดูประวัติการแก้ไขได้ แต่จัดการพนักงานไม่ได้'],
+    ['viewer', 'ดูอย่างเดียว', 'ดูภาพรวมและตั้งค่าความปลอดภัยของตนเองเท่านั้น แก้ไขข้อมูลเว็บไซต์ไม่ได้']
+  ];
+  var OWN_SAVE_VIEWS = ['users', 'security'];
+  var VIEWER_VIEWS = ['overview', 'security'];
 
   var DEFAULT_SEO = {
     title: 'สำนักงาน สอบบัญชี KCA | รับตรวจสอบบัญชีโดยผู้สอบบัญชีรับอนุญาต (CPA) กรุงเทพฯ',
@@ -97,19 +105,15 @@
      State
      --------------------------------------------------------------------- */
   var S = {
-    mode: null,            // 'github' | 'demo'
-    token: '',
-    owner: '',
-    repo: '',
-    branch: 'main',
     user: null,
-    files: { site: null }, // { data, sha, base }
+    role: null,
+    siteUrl: '',
+    files: { site: null }, // { data, rev, base, saved }
+    newAccess: null,       // รหัสผ่านชั่วคราวที่เพิ่งออก แสดงครั้งเดียว
     view: 'overview',
     portfolioIndex: 0,
     reviewIndex: 0,
-    articleIndex: 0,
-    lastCommitSha: null,
-    deployTimer: null
+    articleIndex: 0
   };
 
   /* ---------------------------------------------------------------------
@@ -150,6 +154,21 @@
   }
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function publicOrigin() { return S.siteUrl || location.origin; }
+  function isLocalSite() {
+    var host = location.hostname;
+    try { host = new URL(publicOrigin()).hostname; } catch (e) { /* keep location.hostname */ }
+    return /^(localhost|127\.0\.0\.1)$/.test(host);
+  }
+  function localWarning(text) {
+    return isLocalSite() ? h('p', { class: 'alert alert--warn', text: text }) : null;
+  }
+  function copyText(text, done) {
+    var fail = function () { toast('คัดลอกอัตโนมัติไม่ได้ เลือกข้อความแล้วคัดลอกเอง', true); };
+    if (!navigator.clipboard) return fail();
+    navigator.clipboard.writeText(text).then(function () { toast(done); }, fail);
+  }
 
   /* ---------------------------------------------------------------------
      Date helpers
@@ -194,62 +213,39 @@
   }
 
   /* ---------------------------------------------------------------------
-     UTF-8 base64
+     Server API
      --------------------------------------------------------------------- */
-  function b64encode(str) {
-    var bytes = new TextEncoder().encode(str);
-    var bin = '';
-    for (var i = 0; i < bytes.length; i += 0x8000) {
-      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-    }
-    return btoa(bin);
-  }
-  function b64decode(b64) {
-    var bin = atob(String(b64 || '').replace(/\s/g, ''));
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes);
-  }
+  var API_TIMEOUT_MS = { read: 20000, write: 60000 };
 
-  /* ---------------------------------------------------------------------
-     GitHub API
-     --------------------------------------------------------------------- */
-  function gh(path, opts) {
+  function api(path, opts) {
     opts = opts || {};
-    var headers = {
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      Authorization: 'Bearer ' + S.token
-    };
-    if (opts.body) headers['Content-Type'] = 'application/json';
-    return fetch(API + path, {
+    var hasBody = opts.method && opts.method !== 'GET';
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, hasBody ? API_TIMEOUT_MS.write : API_TIMEOUT_MS.read) : 0;
+    return fetch('api/' + path, {
       method: opts.method || 'GET',
-      headers: headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
-      cache: 'no-store'
-    }).then(function (res) {
-      return res.text().then(function (t) {
-        var j = null;
-        try { j = t ? JSON.parse(t) : null; } catch (e) { /* ignore */ }
-        if (!res.ok) {
-          var err = new Error((j && j.message) || ('HTTP ' + res.status));
-          err.status = res.status;
-          throw err;
-        }
-        return j;
+      headers: hasBody ? { 'Content-Type': 'application/json' } : {},
+      body: hasBody ? JSON.stringify(opts.body || {}) : undefined,
+      cache: 'no-store',
+      credentials: 'same-origin',
+      signal: ctrl ? ctrl.signal : undefined
+    }).finally(function () { clearTimeout(timer); }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (j) {
+        if (res.ok) return j;
+        var err = new Error((j && j.error) || ('HTTP ' + res.status));
+        err.status = res.status;
+        err.needCode = !!(j && j.needCode);
+        if (res.status === 401 && S.user) sessionExpired();
+        throw err;
       });
     });
   }
-  function repoPath() { return '/repos/' + encodeURIComponent(S.owner) + '/' + encodeURIComponent(S.repo); }
-  function contentsPath(p) { return repoPath() + '/contents/' + p.split('/').map(encodeURIComponent).join('/'); }
 
   function friendlyError(err) {
     if (!err) return 'เกิดข้อผิดพลาด';
-    if (err.status === 401) return 'Token ไม่ถูกต้องหรือหมดอายุแล้ว';
-    if (err.status === 403) return 'Token ไม่มีสิทธิ์ทำรายการนี้ (ตรวจสอบสิทธิ์ Contents: Read and write)';
-    if (err.status === 404) return 'ไม่พบ repository/ไฟล์ หรือ token ไม่มีสิทธิ์เข้าถึง kornkung000/webkca';
-    if (err.status === 409 || err.status === 422) return 'ไฟล์ถูกแก้ไขจากที่อื่นหลังจากที่คุณเปิด — กด "โหลดข้อมูลล่าสุด" แล้วลองอีกครั้ง';
-    if (err.name === 'TypeError') return 'เชื่อมต่อเครือข่ายไม่ได้ กรุณาลองใหม่อีกครั้ง';
+    if (err.status === 409) return 'มีคนบันทึกข้อมูลนี้ไปก่อนแล้ว กด "โหลดข้อมูลล่าสุด" แล้วแก้ไขอีกครั้ง (งานที่แก้ไว้จะยังกู้คืนได้)';
+    if (err.name === 'TypeError') return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง';
+    if (err.name === 'AbortError') return 'เซิร์ฟเวอร์ตอบช้าเกินไป ลองใหม่อีกครั้ง';
     return err.message || 'เกิดข้อผิดพลาด';
   }
 
@@ -296,9 +292,9 @@
     return d;
   }
 
-  function setFile(key, data, sha) {
-    var norm = normalizeSite(data);
-    S.files[key] = { data: norm, sha: sha || null, base: JSON.stringify(norm) };
+  function setFile(key, r) {
+    var norm = normalizeSite(r.data);
+    S.files[key] = { data: norm, rev: r.rev, base: JSON.stringify(norm), saved: r.saved || null };
   }
   function isDirty(key) { var f = S.files[key]; return !!f && JSON.stringify(f.data) !== f.base; }
   function dirtyKeys() { return Object.keys(FILES).filter(isDirty); }
@@ -306,25 +302,10 @@
   /* ---------------------------------------------------------------------
      Loading files
      --------------------------------------------------------------------- */
-  function fetchFile(key, ref) {
-    var path = FILES[key].path;
-    if (S.mode === 'demo') {
-      return fetch('../' + path + '?t=' + Date.now(), { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-        .then(function (t) { return { data: JSON.parse(t), sha: null }; });
-    }
-    return gh(contentsPath(path) + '?ref=' + encodeURIComponent(ref || S.branch)).then(function (j) {
-      return { data: JSON.parse(b64decode(j.content)), sha: j.sha };
-    });
-  }
-
   function loadAll() {
     $('view').replaceChildren(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'กำลังโหลดข้อมูลเว็บไซต์ KCA…'));
-    return fetchFile('site').catch(function (err) {
-      if (err.status === 404 || (S.mode === 'demo' && /404/.test(err.message))) return { data: {}, sha: null, missing: true };
-      throw err;
-    }).then(function (r) {
-      setFile('site', r.data, r.sha);
+    return api('data/site').then(function (r) {
+      setFile('site', r);
       updateDirtyUI();
       offerDraftRestore();
       render();
@@ -335,7 +316,6 @@
      Draft autosave (localStorage)
      --------------------------------------------------------------------- */
   var draftTimer = null;
-  function draftId() { return S.mode + ':' + S.owner + '/' + S.repo + '@' + S.branch; }
   function scheduleDraftSave() {
     clearTimeout(draftTimer);
     draftTimer = setTimeout(saveDraft, 400);
@@ -343,19 +323,19 @@
   function saveDraft() {
     try {
       var keys = dirtyKeys();
-      if (!keys.length) { localStorage.removeItem(STORE.draft); return; }
-      var d = { id: draftId(), savedAt: new Date().toISOString(), files: {} };
-      keys.forEach(function (k) { d.files[k] = { data: S.files[k].data, sha: S.files[k].sha }; });
-      localStorage.setItem(STORE.draft, JSON.stringify(d));
+      if (!keys.length || !S.user) { localStorage.removeItem(DRAFT_KEY); return; }
+      var d = { user: S.user, savedAt: new Date().toISOString(), files: {} };
+      keys.forEach(function (k) { d.files[k] = { data: S.files[k].data, rev: S.files[k].rev }; });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
     } catch (e) { /* ignore */ }
   }
   function readDraft() {
     try {
-      var d = JSON.parse(localStorage.getItem(STORE.draft) || 'null');
-      return d && d.id === draftId() ? d : null;
+      var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      return d && d.user === S.user ? d : null;
     } catch (e) { return null; }
   }
-  function clearDraft() { try { localStorage.removeItem(STORE.draft); } catch (e) { /* ignore */ } }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ } }
 
   function offerDraftRestore() {
     var d = readDraft();
@@ -363,7 +343,7 @@
     area.replaceChildren();
     if (!d || !d.files || !d.files.site) return;
     if (JSON.stringify(normalizeSite(clone(d.files.site.data))) === S.files.site.base) { clearDraft(); return; }
-    var outdated = d.files.site.sha && S.files.site.sha && d.files.site.sha !== S.files.site.sha;
+    var outdated = d.files.site.rev && S.files.site.rev && d.files.site.rev !== S.files.site.rev;
     var box = h('div', { class: 'alert alert--warn notice' },
       h('p', null, 'พบงานที่แก้ไว้แต่ยังไม่ได้เผยแพร่ (บันทึกเมื่อ ' + fmtDate(d.savedAt) + ')' +
         (outdated ? ' — ระหว่างนั้นไฟล์บนเว็บมีการเปลี่ยนแปลง ควรตรวจสอบก่อนเผยแพร่' : '')),
@@ -398,14 +378,13 @@
     var keys = dirtyKeys();
     var chip = $('dirty-chip');
     chip.hidden = !keys.length;
-    chip.textContent = 'ยังไม่ได้เผยแพร่ · data/site.json';
+    chip.textContent = 'ยังไม่ได้เผยแพร่ · ' + FILES.site.label;
     $('publish-btn').disabled = !keys.length;
     $('discard-btn').disabled = !keys.length;
-    $('publish-btn').textContent = S.mode === 'demo' ? 'ดาวน์โหลด site.json' : 'บันทึกและเผยแพร่';
   }
 
   window.addEventListener('beforeunload', function (e) {
-    if (dirtyKeys().length) { e.preventDefault(); e.returnValue = ''; }
+    if (dirtyKeys().length || S.newAccess) { e.preventDefault(); e.returnValue = ''; }
   });
 
   /* ---------------------------------------------------------------------
@@ -549,7 +528,7 @@
      Views Map
      --------------------------------------------------------------------- */
   var VIEWS = {
-    overview: { title: 'ภาพรวมเว็บไซต์ KCA', sub: 'สรุปสถานะข้อมูล กำหนดการประกาศ และสถานะเผยแพร่บน GitHub Pages', render: renderOverview },
+    overview: { title: 'ภาพรวมเว็บไซต์ KCA', sub: 'สรุปสถานะข้อมูล กำหนดการประกาศ และสถานะข้อมูลบนเซิร์ฟเวอร์', render: renderOverview },
     announce: { title: 'แถบประกาศด้านบนเว็บ', sub: 'แจ้งข่าวด่วน กำหนดการรับงานปิดงบ หรือวันหยุดสำนักงาน พร้อมตั้งเวลาเปิด–ปิดอัตโนมัติ', render: renderAnnounce },
     contact: { title: 'ข้อมูลติดต่อและที่ตั้ง', sub: 'เบอร์โทรสำนักงาน อีเมล LINE ที่อยู่ และเวลาทำการของสำนักงาน สอบบัญชี KCA', render: renderContact },
     highlights: { title: 'จุดเด่นองค์กร 4 ช่อง', sub: 'กล่องตัวเลข/มาตรฐานวิชาชีพในส่วน "เกี่ยวกับ KCA"', render: renderHighlights },
@@ -560,19 +539,30 @@
     faq: { title: 'คำถามที่พบบ่อย (FAQ)', sub: 'แก้ไขคำถาม–คำตอบที่ลูกค้าค้นหาบ่อย รองรับ **ตัวหนา** และ [ลิงก์](#estimator)', render: renderFaq },
     checklist: { title: 'คู่มือเตรียมเอกสาร (Checklist)', sub: 'รายการเอกสารในหน้าต่าง Audit Readiness Checklist', render: renderChecklist },
     seo: { title: 'SEO & Google Search', sub: 'จัดการ Title, Description, Keywords ที่ Google ใช้ดึงไปแสดงผลการค้นหา พร้อมคำแนะนำคีย์เวิร์ด', render: renderSeo },
-    history: { title: 'ประวัติการแก้ไข data/site.json', sub: 'ดูประวัติ Commit และย้อนกลับเป็นฉบับร่างได้', render: renderHistory }
+    history: { title: 'ประวัติการแก้ไขข้อมูลเว็บไซต์', sub: 'ดูประวัติการเผยแพร่และย้อนกลับเป็นฉบับร่างได้', render: renderHistory },
+    users: { title: 'ผู้ใช้งาน', sub: 'เพิ่มพนักงานและกำหนดว่าแต่ละคนทำอะไรได้', render: renderUsers },
+    security: { title: 'ความปลอดภัย', sub: 'รหัสผ่านและการยืนยันตัวตนของบัญชีที่กำลังใช้อยู่', render: renderSecurity }
   };
 
+  function canView(v) {
+    if (!Object.prototype.hasOwnProperty.call(VIEWS, v)) return false;
+    if (S.role === 'viewer') return VIEWER_VIEWS.indexOf(v) >= 0;
+    return v !== 'users' || S.role === 'owner';
+  }
+
   function render() {
-    var v = VIEWS[S.view] ? S.view : 'overview';
+    var v = canView(S.view) ? S.view : 'overview';
     S.view = v;
     $('view-title').textContent = VIEWS[v].title;
     $('view-sub').textContent = VIEWS[v].sub;
     Array.prototype.forEach.call(document.querySelectorAll('#sidebar-nav button'), function (b) {
       var active = b.getAttribute('data-view') === v;
+      b.hidden = !canView(b.getAttribute('data-view'));
       b.classList.toggle('is-active', active);
       if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+    var noPublish = S.role === 'viewer' || (OWN_SAVE_VIEWS.indexOf(v) >= 0 && !dirtyKeys().length);
+    ['discard-btn', 'publish-btn'].forEach(function (id) { $(id).hidden = noPublish; });
     var view = $('view');
     view.replaceChildren();
     if (!S.files.site) return;
@@ -580,6 +570,7 @@
   }
 
   function go(v) {
+    if (!canView(v)) return;
     if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
     S.view = v;
     render();
@@ -596,6 +587,7 @@
     var verReviews = visReviews.filter(function (r) { return !!r.verified; }).length;
     var ann = site.announcement;
     var annStatus = !ann.enabled || !ann.text ? 'ปิดอยู่' : scheduleStatus({ startAt: ann.startAt, endAt: ann.endAt }, now).l;
+    var canEdit = S.role !== 'viewer';
 
     root.appendChild(h('div', { class: 'kpis' },
       kpi('ผลงานที่แสดงผล', livePort, 'จากทั้งหมด ' + site.portfolio.length + ' เคส'),
@@ -621,59 +613,43 @@
         return h('li', null,
           h('span', { class: 'badge badge--' + e.k, text: e.l }),
           h('div', { class: 'grow' }, h('div', { class: 'title', text: e.title || '(ไม่มีชื่อ)' }), h('div', { class: 'meta', text: fmtDate(new Date(e.t).toISOString()) })),
-          h('button', { type: 'button', class: 'btn btn--ghost btn--xs', text: 'แก้ไข', onclick: e.go })
+          canEdit ? h('button', { type: 'button', class: 'btn btn--ghost btn--xs', text: 'แก้ไข', onclick: e.go }) : null
         );
       }))
       : h('div', { class: 'empty', text: 'ยังไม่มีรายการที่ตั้งเวลาไว้ล่วงหน้า' });
 
-    var deployBody = h('div', { class: 'stack', id: 'deploy-info' });
-    if (S.mode === 'demo') {
-      deployBody.appendChild(h('p', { class: 'alert alert--info', text: 'โหมดทดลอง: สามารถแก้ไขและดูตัวอย่างได้ทุกเมนู และกด "ดาวน์โหลด site.json" เพื่อนำไปวางทับใน repository ได้' }));
-    } else {
-      deployBody.appendChild(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'กำลังตรวจสอบสถานะ…'));
-      loadDeployInfo(deployBody);
-    }
+    var saved = S.files.site.saved;
+    var serverInfo = h('div', { class: 'stack' },
+      h('ul', { class: 'list' },
+        h('li', null, h('div', { class: 'grow' },
+          h('div', { class: 'title', text: FILES.site.label }),
+          h('div', { class: 'meta', text: saved ? 'บันทึกล่าสุด ' + fmtDate(saved.savedAt) + ' โดย ' + (saved.user || '-') + (saved.message ? ' · ' + saved.message : '') : 'ข้อมูลตั้งต้น' })
+        )),
+        h('li', null, h('div', { class: 'grow' },
+          h('div', { class: 'title', text: 'ที่อยู่หน้าเว็บสาธารณะ' }),
+          h('div', { class: 'meta' }, h('a', { href: publicOrigin() + '/', target: '_blank', rel: 'noopener noreferrer', text: publicOrigin() + '/' }))
+        ))
+      )
+    );
 
     root.appendChild(h('div', { class: 'overview-grid' },
       card('กำหนดการที่ตั้งเวลาไว้', 'รายการที่เปิด/ปิดอัตโนมัติตามวันและเวลา', upcoming),
-      card('สถานะการเผยแพร่ (kornkung000/webkca)', null, deployBody)
+      card('สถานะข้อมูลบนเซิร์ฟเวอร์', null, serverInfo)
     ));
 
-    root.appendChild(card('ทางลัดจัดการข้อมูล', null, h('div', { class: 'row' },
-      h('button', { type: 'button', class: 'btn btn--primary btn--sm', text: '+ เพิ่มผลงาน', onclick: function () { addPortfolio(); go('portfolio'); } }),
-      h('button', { type: 'button', class: 'btn btn--primary btn--sm', text: '+ เพิ่มรีวิวลูกค้า', onclick: function () { addReview(); go('reviews'); } }),
-      h('button', { type: 'button', class: 'btn btn--ghost btn--sm', text: '+ เพิ่มบทความใหม่', onclick: function () { addArticle(); go('articles'); } }),
-      h('button', { type: 'button', class: 'btn btn--ghost btn--sm', text: 'ตั้งค่า SEO Google Search', onclick: function () { go('seo'); } }),
-      h('button', { type: 'button', class: 'btn btn--ghost btn--sm', text: 'ปรับราคาค่าสอบบัญชี', onclick: function () { go('pricing'); } })
-    )));
+    if (canEdit) {
+      root.appendChild(card('ทางลัดจัดการข้อมูล', null, h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'btn btn--primary btn--sm', text: '+ เพิ่มผลงาน', onclick: function () { addPortfolio(); go('portfolio'); } }),
+        h('button', { type: 'button', class: 'btn btn--primary btn--sm', text: '+ เพิ่มรีวิวลูกค้า', onclick: function () { addReview(); go('reviews'); } }),
+        h('button', { type: 'button', class: 'btn btn--ghost btn--sm', text: '+ เพิ่มบทความใหม่', onclick: function () { addArticle(); go('articles'); } }),
+        h('button', { type: 'button', class: 'btn btn--ghost btn--sm', text: 'ตั้งค่า SEO Google Search', onclick: function () { go('seo'); } }),
+        h('button', { type: 'button', class: 'btn btn--ghost btn--sm', text: 'ปรับราคาค่าสอบบัญชี', onclick: function () { go('pricing'); } })
+      )));
+    }
   }
 
   function kpi(label, value, sub) {
     return h('div', { class: 'kpi' }, h('small', { text: label }), h('strong', { text: String(value) }), h('span', { text: sub }));
-  }
-
-  function loadDeployInfo(box) {
-    var commitReq = gh(repoPath() + '/commits?path=' + encodeURIComponent(FILES.site.path) + '&sha=' + encodeURIComponent(S.branch) + '&per_page=1')
-      .then(function (list) { return list && list[0]; })
-      .catch(function () { return null; });
-    var buildReq = gh(repoPath() + '/pages/builds/latest').catch(function () { return null; });
-
-    Promise.all([commitReq, buildReq]).then(function (r) {
-      box.replaceChildren();
-      var c = r[0];
-      box.appendChild(h('ul', { class: 'list' }, h('li', null, h('div', { class: 'grow' },
-        h('div', { class: 'title', text: 'ข้อมูลเว็บไซต์ · data/site.json' }),
-        h('div', { class: 'meta', text: c ? 'แก้ล่าสุด ' + fmtDate(c.commit.author.date) + ' โดย ' + (c.commit.author.name || '-') : 'ยังไม่พบประวัติไฟล์' })
-      ))));
-      var b = r[1];
-      if (b) {
-        var map = { built: ['chip--ok', 'เว็บอัปเดตแล้ว'], building: ['chip--busy', 'กำลังอัปเดตเว็บ'], queued: ['chip--busy', 'รอคิวอัปเดต'], errored: ['chip--err', 'อัปเดตล้มเหลว'] };
-        var m = map[b.status] || ['', b.status];
-        box.appendChild(h('div', { class: 'row' }, h('span', { class: 'chip ' + m[0], text: m[1] }), h('span', { class: 'muted small', text: 'GitHub Pages · ' + fmtDate(b.updated_at || b.created_at) })));
-      } else {
-        box.appendChild(h('p', { class: 'muted small', text: 'ดูสถานะ GitHub Pages ไม่ได้ (เพิ่มสิทธิ์ Pages: Read-only ใน Token หากต้องการ)' }));
-      }
-    });
   }
 
   /* ----- 2. Announcement ----- */
@@ -1234,14 +1210,14 @@
     }
     refreshSerp();
 
-    root.appendChild(card('ตั้งค่าข้อมูล SEO บนหน้าเว็บ', 'เมื่ออัปเดต Title / Description ผ่านที่นี่ ข้อมูลหน้าเว็บจะถูกอัปเดตทันที (แนะนำให้แก้ใน index.html ด้วยหากต้องการให้ Googlebot อ่านแบบ Static โดยตรง)', h('div', { class: 'stack' },
+    root.appendChild(card('ตั้งค่าข้อมูล SEO บนหน้าเว็บ', 'เมื่ออัปเดต Title / Description ผ่านที่นี่ ข้อมูลหน้าเว็บจะถูกอัปเดตทันที (แนะนำให้แก้ใน frontend/index.html ด้วยหากต้องการให้ Googlebot อ่านแบบ Static โดยตรง)', h('div', { class: 'stack' },
       textField('SEO Title (หัวข้อที่ขึ้นบนแท็บและผลการค้นหา Google)', seo, 'title', { max: 110, counter: true, minRec: 45, maxRec: 65, rec: '50–65 ตัวอักษร', after: refreshSerp }),
       textField('Meta Description (คำอธิบายใต้หัวข้อบน Google)', seo, 'description', { multiline: true, rows: 3, max: 260, counter: true, minRec: 120, maxRec: 170, rec: '120–170 ตัวอักษร', after: refreshSerp }),
       textField('Target Keywords (คั่นด้วยเครื่องหมายจุลภาค ,)', seo, 'keywords', { multiline: true, rows: 2, max: 500 })
     )));
 
     root.appendChild(card('ตัวอย่างการแสดงผลบน Google Search (SERP Preview)', null, h('div', { class: 'serp-preview' },
-      h('div', { class: 'serp-url', text: 'https://kornkung000.github.io/webkca/' }),
+      h('div', { class: 'serp-url', text: S.siteUrl ? (S.siteUrl + '/') : 'https://kcaaudit.com/' }),
       serpTitle,
       serpDesc
     )));
@@ -1253,44 +1229,206 @@
 
   /* ----- 10. History ----- */
   function renderHistory(root) {
-    if (S.mode !== 'github') {
-      root.appendChild(card(null, null, h('div', { class: 'empty', text: 'ต้องเข้าสู่ระบบด้วย GitHub token เพื่อดูประวัติ Commit จาก GitHub' })));
-      return;
-    }
     var listBox = h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'กำลังโหลดประวัติ…');
-    root.appendChild(card('ประวัติการแก้ไข data/site.json', 'กด "ใช้เวอร์ชันนี้" เพื่อโหลดกลับมาตรวจสอบก่อนกดเผยแพร่', listBox));
+    root.appendChild(card('ประวัติการแก้ไขข้อมูลเว็บไซต์ (เก็บ 100 ครั้งล่าสุด)', 'กด "ใช้เวอร์ชันนี้" เพื่อโหลดกลับมาตรวจสอบก่อนกดเผยแพร่', listBox));
 
-    gh(repoPath() + '/commits?path=' + encodeURIComponent(FILES.site.path) + '&sha=' + encodeURIComponent(S.branch) + '&per_page=25')
-      .then(function (commits) {
+    api('history/site')
+      .then(function (r) {
         if (S.view !== 'history') return;
-        var ul = h('ul', { class: 'list' });
-        (commits || []).forEach(function (c, idx) {
-          ul.appendChild(h('li', null,
-            c.author && c.author.avatar_url ? h('img', { src: c.author.avatar_url + '&s=56', alt: '', width: 28, height: 28, class: 'avatar' }) : null,
+        var items = (r && r.items) || [];
+        var ul = h('ul', { class: 'list' }, items.map(function (item, idx) {
+          return h('li', null,
             h('div', { class: 'grow' },
-              h('div', { class: 'title', text: (c.commit.message || '').split('\n')[0] }),
-              h('div', { class: 'meta' }, fmtDate(c.commit.author.date) + ' · ' + (c.commit.author.name || '-') + ' · ',
-                h('a', { href: c.html_url, target: '_blank', rel: 'noopener noreferrer', text: c.sha.slice(0, 7) }))
+              h('div', { class: 'title', text: item.message }),
+              h('div', { class: 'meta', text: fmtDate(item.savedAt) + ' · ' + (item.user || '-') })
             ),
             idx === 0 ? h('span', { class: 'badge badge--live', text: 'ปัจจุบัน' }) :
               h('button', { type: 'button', class: 'btn btn--ghost btn--xs', text: 'ใช้เวอร์ชันนี้', onclick: function (e) {
                 var btn = e.currentTarget;
                 btn.disabled = true;
-                fetchFile('site', c.sha).then(function (r) {
-                  S.files.site.data = normalizeSite(r.data);
+                api('history/site/' + encodeURIComponent(item.id)).then(function (old) {
+                  S.files.site.data = normalizeSite(old.data);
                   changed();
-                  toast('โหลดเวอร์ชัน ' + c.sha.slice(0, 7) + ' แล้ว — ตรวจสอบแล้วกด "บันทึกและเผยแพร่"');
-                }).catch(function (err) { toast(friendlyError(err), true); btn.disabled = false; });
+                  toast('โหลดเวอร์ชัน ' + fmtDate(item.savedAt) + ' แล้ว — ตรวจสอบแล้วกด "บันทึกและเผยแพร่"');
+                }).catch(function (err) {
+                  toast(friendlyError(err), true);
+                  btn.disabled = false;
+                });
               } })
-          ));
-        });
+          );
+        }));
         listBox.className = '';
-        listBox.replaceChildren(commits && commits.length ? ul : h('div', { class: 'empty', text: 'ยังไม่มีประวัติ' }));
+        listBox.replaceChildren(items.length ? ul : h('div', { class: 'empty', text: 'ยังไม่มีประวัติ' }));
       })
       .catch(function (err) {
         listBox.className = '';
         listBox.replaceChildren(h('p', { class: 'alert alert--error', text: friendlyError(err) }));
       });
+  }
+
+  /* ----- 11. Security & Staff ----- */
+  function secureForm(fields, buttonText, onSubmit) {
+    var inputs = {};
+    var error = h('p', { class: 'alert alert--error', role: 'alert', hidden: true });
+    var button = h('button', { type: 'submit', class: 'btn btn--primary', text: buttonText });
+    return h('form', { class: 'stack secure-form', novalidate: true, onsubmit: function (e) {
+      e.preventDefault();
+      var values = {};
+      Object.keys(inputs).forEach(function (k) { values[k] = inputs[k].value; });
+      button.disabled = true;
+      error.hidden = true;
+      onSubmit(values).catch(function (err) {
+        error.textContent = friendlyError(err);
+        error.hidden = false;
+      }).then(function () { button.disabled = false; });
+    } }, fields.map(function (f) {
+      inputs[f[0]] = h('input', f[2]);
+      return fieldWrap(f[1], inputs[f[0]]);
+    }), error, h('div', null, button));
+  }
+
+  var PASSWORD_FIELD = ['password', 'รหัสผ่านปัจจุบัน', { type: 'password', autocomplete: 'current-password' }];
+
+  function totpSetup(buttonText, password, done) {
+    var box = h('div', { class: 'stack' });
+    function start(v) {
+      return api('security/totp-start', { method: 'POST', body: { password: v.password } }).then(function (r) {
+        box.replaceChildren(
+          h('p', { text: '1. ติดตั้งแอป Google Authenticator หรือ Microsoft Authenticator ในมือถือ เปิดแอป กดเครื่องหมาย + แล้วสแกน QR นี้' }),
+          h('img', { class: 'totp-qr', src: r.qr, alt: 'QR code สำหรับแอปยืนยันตัวตน', width: 220, height: 220 }),
+          h('p', { class: 'muted' }, 'สแกนไม่ได้ ให้พิมพ์รหัสนี้ในแอปแทน: ', h('code', { text: r.secret.match(/.{4}/g).join(' ') })),
+          h('p', { text: '2. ใส่รหัส 6 หลักที่แอปแสดง' }),
+          secureForm([['code', 'รหัส 6 หลัก', { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 7 }]], 'ยืนยันและเปิดใช้', function (c) {
+            return api('security/totp-confirm', { method: 'POST', body: { code: c.code } }).then(done);
+          })
+        );
+      });
+    }
+    function ask() { return secureForm([PASSWORD_FIELD], buttonText, start); }
+    if (!password) append(box, ask());
+    else start({ password: password }).catch(function (err) {
+      box.replaceChildren(h('p', { class: 'alert alert--error', text: friendlyError(err) }), ask());
+    });
+    return box;
+  }
+
+  function renderSecurity(root) {
+    root.appendChild(card('รหัสยืนยันจากมือถือ', 'ต่อให้มีคนรู้รหัสผ่าน ก็เข้าไม่ได้ถ้าไม่มีมือถือของคุณ', h('div', { class: 'stack' },
+      h('p', null, h('span', { class: 'badge badge--live', text: 'เปิดอยู่' }), ' ต้องใส่รหัส 6 หลักทุกครั้งที่เข้าสู่ระบบ'),
+      h('p', { class: 'muted', text: 'ถ้าจะเปลี่ยนมือถือ ใส่รหัสผ่านแล้วสแกน QR ใหม่ด้วยเครื่องใหม่ เครื่องเดิมจะใช้ไม่ได้เมื่อยืนยันเครื่องใหม่สำเร็จ' }),
+      totpSetup('เปลี่ยนมือถือ', null, function () {
+        render();
+        toast('เปลี่ยนมือถือแล้ว');
+      }))));
+    root.appendChild(card('เปลี่ยนรหัสผ่าน', 'เครื่องอื่นที่เข้าบัญชีนี้ค้างไว้จะต้องเข้าสู่ระบบใหม่', secureForm([
+      ['password', 'รหัสผ่านปัจจุบัน', { type: 'password', autocomplete: 'current-password' }],
+      ['next', 'รหัสผ่านใหม่ (อย่างน้อย 10 ตัว)', { type: 'password', autocomplete: 'new-password' }],
+      ['again', 'รหัสผ่านใหม่อีกครั้ง', { type: 'password', autocomplete: 'new-password' }]
+    ], 'เปลี่ยนรหัสผ่าน', function (v) {
+      if (v.next !== v.again) return Promise.reject(new Error('รหัสผ่านใหม่สองช่องไม่ตรงกัน'));
+      return api('security/password', { method: 'POST', body: { password: v.password, next: v.next } }).then(function () {
+        render();
+        toast('เปลี่ยนรหัสผ่านแล้ว');
+      });
+    })));
+  }
+
+  var OWNER_PASSWORD = ['password', 'รหัสผ่านของคุณ (ยืนยันว่าเป็นเจ้าของ)', { type: 'password', autocomplete: 'current-password' }];
+
+  function roleName(role) { return ROLES.filter(function (r) { return r[0] === role; })[0][1]; }
+  function roleSelect(role) {
+    return h('select', null, ROLES.map(function (r) { return h('option', { value: r[0], text: r[1], selected: r[0] === role }); }));
+  }
+
+  function renderUsers(root) {
+    var body = h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'กำลังโหลด…');
+    if (S.newAccess) root.appendChild(newAccessCard());
+    root.appendChild(card('คนที่เข้าหลังบ้านได้', null, body));
+    root.appendChild(card('เพิ่มพนักงาน', 'ระบบสุ่มรหัสผ่านชั่วคราวให้ พนักงานจะตั้งรหัสของตัวเองและผูกมือถือตอนเข้าครั้งแรก', addUserForm()));
+    root.appendChild(card('แต่ละสิทธิ์ทำอะไรได้', null, h('ul', { class: 'role-list' }, ROLES.map(function (r) {
+      return h('li', null, h('strong', { text: r[1] }), ' ' + r[2]);
+    }))));
+    api('users').then(function (r) {
+      body.className = '';
+      body.replaceChildren(h('ul', { class: 'list' }, r.users.map(userRow)));
+    }).catch(function (err) {
+      body.className = '';
+      body.replaceChildren(h('p', { class: 'alert alert--error', text: friendlyError(err) }));
+    });
+  }
+
+  function userDone(r, text) {
+    if (r.tempPassword) S.newAccess = { name: r.name, password: r.tempPassword };
+    render();
+    window.scrollTo(0, 0);
+    toast(text);
+  }
+
+  function addUserForm() {
+    var role = roleSelect('editor');
+    return h('div', { class: 'stack' },
+      h('div', { class: 'secure-form' }, fieldWrap('สิทธิ์', role)),
+      secureForm([
+        ['name', 'ชื่อผู้ใช้ (a-z 0-9 . _ - ยาว 3-30 ตัว)', { type: 'text', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', maxlength: 30 }],
+        OWNER_PASSWORD
+      ], 'เพิ่มพนักงาน', function (v) {
+        return api('users', { method: 'POST', body: { name: v.name, role: role.value, password: v.password } })
+          .then(function (r) { userDone(r, 'เพิ่ม "' + r.name + '" แล้ว'); });
+      }));
+  }
+
+  function newAccessCard() {
+    var a = S.newAccess;
+    var address = location.origin + location.pathname;
+    return h('section', { class: 'card access-card' },
+      h('h2', { text: 'ส่งข้อมูลนี้ให้ ' + a.name }),
+      h('p', { text: 'ส่งสองส่วนนี้คนละช่องทาง เช่น ที่อยู่ส่งทางแชต รหัสผ่านบอกทางโทรศัพท์ เมื่อปิดกล่องนี้แล้วจะดูรหัสผ่านซ้ำไม่ได้' }),
+      localWarning('ตอนนี้เปิดหลังบ้านจากในเครื่องนี้ พนักงานจะเปิดที่อยู่ด้านล่างจากที่อื่นไม่ได้'),
+      h('dl', null,
+        h('dt', { text: '1. ที่อยู่หลังบ้านและชื่อผู้ใช้' }), h('dd', null, h('code', { text: address }), h('br'), h('code', { text: a.name })),
+        h('dt', { text: '2. รหัสผ่านชั่วคราว' }), h('dd', null, h('code', { id: 'temp-password', text: a.password }))),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'btn btn--ghost btn--sm', text: 'คัดลอกที่อยู่และชื่อผู้ใช้', onclick: function () { copyText(address + '\nชื่อผู้ใช้: ' + a.name, 'คัดลอกแล้ว'); } }),
+        h('button', { type: 'button', class: 'btn btn--ghost btn--sm', text: 'คัดลอกรหัสผ่านชั่วคราว', onclick: function () { copyText(a.password, 'คัดลอกแล้ว'); } }),
+        h('button', { type: 'button', class: 'btn btn--primary btn--sm', text: 'ส่งแล้ว ปิดกล่องนี้', onclick: function () { S.newAccess = null; render(); } })));
+  }
+
+  function userRow(user) {
+    var me = user.name === S.user;
+    var path = 'users/' + encodeURIComponent(user.name);
+    var panel = h('div', { class: 'user-panel' });
+    function close() { panel.replaceChildren(); }
+    function open(text, extra, button, run) {
+      close();
+      append(panel, [h('p', { text: text }), extra, secureForm([OWNER_PASSWORD], button, run),
+        h('button', { type: 'button', class: 'btn btn--ghost btn--xs', text: 'ยกเลิก', onclick: close })]);
+      panel.querySelector('input').focus();
+    }
+    function changeRole() {
+      var role = roleSelect(user.role);
+      open('เปลี่ยนสิทธิ์ของ ' + user.name, h('div', { class: 'secure-form' }, fieldWrap('สิทธิ์ใหม่', role)), 'ยืนยันเปลี่ยนสิทธิ์', function (v) {
+        return api(path + '/role', { method: 'POST', body: { role: role.value, password: v.password } }).then(function (r) { userDone(r, 'เปลี่ยนสิทธิ์แล้ว มีผลทันที'); });
+      });
+    }
+    function reset() {
+      open('ออกรหัสผ่านชั่วคราวใหม่ให้ ' + user.name + ' และยกเลิกมือถือเครื่องเดิม ก่อนทำควรคุยกับเจ้าตัวว่าเป็นคนขอจริง', null, 'ออกรหัสใหม่', function (v) {
+        return api(path + '/reset', { method: 'POST', body: { password: v.password } }).then(function (r) { userDone(r, 'ออกรหัสใหม่แล้ว'); });
+      });
+    }
+    function remove() {
+      open('ลบ ' + user.name + ' คนนี้จะหลุดจากระบบทันทีและเข้าไม่ได้อีก', null, 'ยืนยันลบบัญชี', function (v) {
+        return api(path, { method: 'DELETE', body: { password: v.password } }).then(function (r) { userDone(r, 'ลบ "' + user.name + '" แล้ว'); });
+      });
+    }
+    return h('li', { class: 'user-row' },
+      h('div', { class: 'grow' },
+        h('div', { class: 'title', text: user.name + (me ? ' (คุณ)' : '') }),
+        h('div', { class: 'meta', text: roleName(user.role) + ' · ' + (user.totp && !user.mustChange ? 'ตั้งค่าครบแล้ว' : 'รอเข้าครั้งแรกเพื่อตั้งรหัสและผูกมือถือ') })),
+      me ? null : h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'btn btn--ghost btn--xs', text: 'เปลี่ยนสิทธิ์', onclick: changeRole }),
+        h('button', { type: 'button', class: 'btn btn--ghost btn--xs', text: 'ลืมรหัส / มือถือหาย', onclick: reset }),
+        h('button', { type: 'button', class: 'btn btn--danger btn--xs', text: 'ลบ', onclick: remove })),
+      panel);
   }
 
   /* ---------------------------------------------------------------------
@@ -1353,12 +1491,6 @@
     return errs;
   }
 
-  function serializeSite() {
-    var data = clone(S.files.site.data);
-    data.updatedAt = new Date().toISOString();
-    return JSON.stringify(data, null, 2) + '\n';
-  }
-
   function onPublishClick() {
     if (!dirtyKeys().length) return;
     var errs = validate();
@@ -1372,16 +1504,8 @@
       go(errs[0].view);
       return;
     }
-    if (S.mode === 'demo') {
-      var blob = new Blob([serializeSite()], { type: 'application/json' });
-      var a = h('a', { href: URL.createObjectURL(blob), download: 'site.json' });
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-      toast('ดาวน์โหลด site.json แล้ว สามารถนำไปวางในโฟลเดอร์ data/ ของ webkca ได้ทันที');
-      return;
-    }
     var list = $('publish-files');
-    list.replaceChildren(h('li', null, FILES.site.label + ' — ', h('code', { text: FILES.site.path })));
+    list.replaceChildren(h('li', { text: FILES.site.label }));
     $('publish-message').value = 'อัปเดตข้อมูลเว็บไซต์ KCA ผ่านหน้า Admin';
     $('publish-error').hidden = true;
     $('publish-confirm').disabled = false;
@@ -1396,18 +1520,15 @@
     $('publish-error').hidden = true;
 
     var f = S.files.site;
-    var body = { message: msg, content: b64encode(serializeSite()), branch: S.branch };
-    if (f.sha) body.sha = f.sha;
-
-    gh(contentsPath(FILES.site.path), { method: 'PUT', body: body }).then(function (res) {
-      f.sha = res.content.sha;
+    api('data/site', { method: 'PUT', body: { data: f.data, rev: f.rev, message: msg } }).then(function (r) {
+      f.rev = r.rev;
+      f.data.updatedAt = r.updatedAt;
       f.base = JSON.stringify(f.data);
-      S.lastCommitSha = res.commit && res.commit.sha;
+      f.saved = { savedAt: r.updatedAt, user: S.user, message: msg };
       clearDraft();
       updateDirtyUI();
       $('publish-dialog').close();
-      toast('เผยแพร่แล้ว เว็บไซต์ KCA จะอัปเดตภายใน 1–2 นาที');
-      watchDeploy();
+      toast('เผยแพร่แล้ว หน้าเว็บ KCA เป็นข้อมูลล่าสุดแล้ว');
       render();
     }).catch(function (err) {
       updateDirtyUI();
@@ -1420,47 +1541,6 @@
     });
   }
 
-  function setDeployChip(cls, text) {
-    var chip = $('deploy-chip');
-    chip.hidden = !text;
-    chip.className = 'chip ' + (cls || '');
-    chip.replaceChildren();
-    if (cls === 'chip--busy') chip.appendChild(h('span', { class: 'spinner' }));
-    chip.appendChild(document.createTextNode(text || ''));
-  }
-
-  function watchDeploy() {
-    clearInterval(S.deployTimer);
-    var started = Date.now();
-    var target = S.lastCommitSha;
-    setDeployChip('chip--busy', 'กำลังอัปเดตเว็บ…');
-    function tick() {
-      if (Date.now() - started > 5 * 60 * 1000) {
-        clearInterval(S.deployTimer);
-        setDeployChip('', 'บันทึกแล้ว · ตรวจสอบหน้าเว็บอีกครั้ง');
-        return;
-      }
-      gh(repoPath() + '/pages/builds/latest').then(function (b) {
-        if (!b) return;
-        var ours = !target || b.commit === target;
-        if (ours && b.status === 'built') {
-          clearInterval(S.deployTimer);
-          setDeployChip('chip--ok', 'เว็บอัปเดตแล้ว ✓');
-          setTimeout(function () { setDeployChip('', ''); }, 15000);
-        } else if (ours && b.status === 'errored') {
-          clearInterval(S.deployTimer);
-          setDeployChip('chip--err', 'อัปเดตเว็บล้มเหลว');
-        }
-      }).catch(function () {
-        clearInterval(S.deployTimer);
-        setDeployChip('chip--ok', 'บันทึกแล้ว · เว็บจะอัปเดตใน 1–2 นาที');
-        setTimeout(function () { setDeployChip('', ''); }, 20000);
-      });
-    }
-    S.deployTimer = setInterval(tick, 8000);
-    setTimeout(tick, 3000);
-  }
-
   function discardChanges() {
     if (!confirm('ยกเลิกการแก้ไขทั้งหมดที่ยังไม่ได้เผยแพร่?')) return;
     S.files.site.data = JSON.parse(S.files.site.base);
@@ -1471,7 +1551,7 @@
   }
 
   function reloadAll() {
-    if (dirtyKeys().length && !confirm('มีการแก้ไขที่ยังไม่ได้เผยแพร่ ต้องการโหลดข้อมูลล่าสุดทับหรือไม่?')) return;
+    if (dirtyKeys().length && !confirm('มีการแก้ไขที่ยังไม่ได้เผยแพร่ ต้องการโหลดข้อมูลล่าสุดทับหรือไม่? (งานที่แก้ไว้จะยังกู้คืนได้)')) return;
     saveDraft();
     loadAll().catch(function (err) { toast(friendlyError(err), true); });
   }
@@ -1479,131 +1559,119 @@
   /* ---------------------------------------------------------------------
      Auth & Boot
      --------------------------------------------------------------------- */
-  function readConfig() {
-    try { return JSON.parse(localStorage.getItem(STORE.cfg) || 'null') || {}; } catch (e) { return {}; }
-  }
-  function readToken() {
-    try { return sessionStorage.getItem(STORE.token) || localStorage.getItem(STORE.token) || ''; } catch (e) { return ''; }
-  }
-  function storeToken(token, remember) {
-    try {
-      sessionStorage.removeItem(STORE.token);
-      localStorage.removeItem(STORE.token);
-      (remember ? localStorage : sessionStorage).setItem(STORE.token, token);
-    } catch (e) { /* ignore */ }
-  }
-  function clearToken() {
-    try { sessionStorage.removeItem(STORE.token); localStorage.removeItem(STORE.token); } catch (e) { /* ignore */ }
-  }
-  function parseRepo(v) {
-    var m = String(v || '').trim().replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, '').match(/^([\w.-]+)\/([\w.-]+)$/);
-    return m ? { owner: m[1], repo: m[2] } : null;
-  }
-
   function showLogin(errMsg) {
     $('app').hidden = true;
+    $('setup-screen').hidden = true;
     $('login-screen').hidden = false;
-    var cfg = readConfig();
-    if (cfg.owner && cfg.repo) $('login-repo').value = cfg.owner + '/' + cfg.repo;
-    if (cfg.branch) $('login-branch').value = cfg.branch;
     var e = $('login-error');
     e.hidden = !errMsg;
     e.textContent = errMsg || '';
-    setTimeout(function () { $('login-token').focus(); }, 30);
+    if (!$('login-code-field').hidden) { setTimeout(function () { $('login-code').focus(); }, 30); return; }
+    setTimeout(function () { $($('login-username').value ? 'login-password' : 'login-username').focus(); }, 30);
   }
 
-  function enterApp() {
+  function showSetup(session, password) {
     $('login-screen').hidden = true;
-    $('app').hidden = false;
-    $('repo-label').textContent = S.mode === 'demo' ? 'โหมดทดลอง (ไม่บันทึกขึ้นเว็บ)' : S.owner + '/' + S.repo + ' · ' + S.branch;
-    var ub = $('user-box');
-    ub.replaceChildren();
-    if (S.user) {
-      ub.appendChild(h('img', { src: S.user.avatar_url, alt: '' }));
-      ub.appendChild(h('div', null, h('strong', { text: S.user.name || S.user.login }), h('small', { text: '@' + S.user.login })));
-    } else if (S.mode === 'demo') {
-      ub.appendChild(h('div', null, h('strong', { text: 'ผู้ทดลองใช้' }), h('small', { text: 'ยังไม่ได้เชื่อมต่อ GitHub' })));
+    $('app').hidden = true;
+    $('setup-screen').hidden = false;
+    var next = function (known) {
+      return api('session').then(function (r) { return r.user ? enterApp(r, known) : leaveApp(); });
+    };
+    if (!session.mustChange) {
+      $('setup-title').textContent = 'ผูกบัญชีกับมือถือของคุณ';
+      $('setup-text').textContent = 'ทุกคนที่เข้าหลังบ้านต้องใช้รหัส 6 หลักจากมือถือ คนที่รู้แค่รหัสผ่านจะเข้าไม่ได้';
+      $('setup-body').replaceChildren(totpSetup('เริ่มตั้งค่า', password, function () {
+        return next().then(function () { toast('ตั้งค่าเสร็จแล้ว ครั้งต่อไปใช้รหัสผ่านคู่กับรหัส 6 หลัก'); });
+      }));
+      return;
     }
-    $('logout-btn').textContent = S.mode === 'demo' ? 'กลับไปหน้าเข้าสู่ระบบ' : 'ออกจากระบบ';
-    $('reload-btn').hidden = S.mode !== 'github';
-    var hv = location.hash.replace('#', '');
-    S.view = VIEWS[hv] ? hv : 'overview';
-    updateDirtyUI();
-    return loadAll();
+    $('setup-title').textContent = 'ตั้งรหัสผ่านของคุณเอง';
+    $('setup-text').textContent = 'รหัสที่ได้รับมาเป็นรหัสชั่วคราว ตั้งใหม่ให้มีแต่คุณที่รู้';
+    $('setup-body').replaceChildren(secureForm((password ? [] : [PASSWORD_FIELD]).concat([
+      ['next', 'รหัสผ่านใหม่ (อย่างน้อย 10 ตัว)', { type: 'password', autocomplete: 'new-password' }],
+      ['again', 'รหัสผ่านใหม่อีกครั้ง', { type: 'password', autocomplete: 'new-password' }]
+    ]), 'ตั้งรหัสผ่าน', function (v) {
+      if (v.next !== v.again) return Promise.reject(new Error('รหัสผ่านใหม่สองช่องไม่ตรงกัน'));
+      return api('security/password', { method: 'POST', body: { password: password || v.password, next: v.next } })
+        .then(function () { return next(v.next); });
+    }));
+    $('setup-body').querySelector('input').focus();
   }
 
-  function connect(token, repoStr, branch) {
-    var r = parseRepo(repoStr);
-    if (!r) return Promise.reject(new Error('รูปแบบ repository ไม่ถูกต้อง (ต้องเป็น owner/repo)'));
-    S.mode = 'github';
-    S.token = token;
-    S.owner = r.owner;
-    S.repo = r.repo;
-    S.branch = (branch || 'main').trim() || 'main';
-    return gh(repoPath()).then(function (repo) {
-      if (repo && repo.permissions && repo.permissions.push === false) {
-        throw new Error('บัญชีนี้ไม่มีสิทธิ์แก้ไข repository นี้');
-      }
-      return gh('/user').then(function (u) { S.user = u; }).catch(function () { S.user = null; });
+  function enterApp(session, password) {
+    S.user = session.user;
+    S.role = session.role;
+    S.siteUrl = session.siteUrl || '';
+    $('open-site').setAttribute('href', S.siteUrl ? (S.siteUrl + '/') : '/');
+    if (session.needsSetup) return showSetup(session, password);
+    $('login-screen').hidden = true;
+    $('setup-screen').hidden = true;
+    $('setup-body').replaceChildren();
+    $('app').hidden = false;
+    $('user-box').replaceChildren(h('div', null, h('small', { text: 'เข้าสู่ระบบเป็น' }), h('strong', { text: S.user }), h('small', { text: 'สิทธิ์: ' + roleName(S.role) })));
+    var hv = location.hash.replace('#', '');
+    S.view = canView(hv) ? hv : 'overview';
+    updateDirtyUI();
+    return loadAll().catch(function (err) {
+      if (!S.user) return;
+      $('view').replaceChildren(h('p', { class: 'alert alert--error', text: 'โหลดข้อมูลไม่สำเร็จ: ' + friendlyError(err) }));
     });
   }
 
+  function leaveApp(msg) {
+    clearTimeout(draftTimer);
+    saveDraft();
+    S.user = null;
+    S.role = null;
+    S.siteUrl = '';
+    S.files = { site: null };
+    S.newAccess = null;
+    $('login-code-field').hidden = true;
+    $('setup-body').replaceChildren();
+    document.title = PAGE_TITLE;
+    $('view').replaceChildren();
+    $('notice-area').replaceChildren();
+    if ($('publish-dialog').open) $('publish-dialog').close();
+    showLogin(msg);
+  }
+  function sessionExpired() { leaveApp('หมดเวลาการเข้าสู่ระบบ กรุณาเข้าใหม่ (งานที่แก้ไว้ยังกู้คืนได้)'); }
+
   function onLoginSubmit(e) {
     e.preventDefault();
-    var token = $('login-token').value.trim();
-    var repoStr = $('login-repo').value;
-    var branch = $('login-branch').value;
-    if (!token) { showLogin('กรุณาใส่ GitHub token'); return; }
+    var username = $('login-username').value.trim();
+    var password = $('login-password').value;
+    if (!username || !password) { showLogin('กรุณาใส่ชื่อผู้ใช้และรหัสผ่าน'); return; }
     var btn = $('login-submit');
     btn.disabled = true;
     btn.textContent = 'กำลังตรวจสอบ…';
-    connect(token, repoStr, branch).then(function () {
-      storeToken(token, $('login-remember').checked);
-      try { localStorage.setItem(STORE.cfg, JSON.stringify({ owner: S.owner, repo: S.repo, branch: S.branch })); } catch (err) { /* ignore */ }
-      $('login-token').value = '';
-      return enterApp();
+    var codeField = $('login-code-field');
+    var firstAsk = codeField.hidden;
+    api('login', { method: 'POST', body: { username: username, password: password, code: $('login-code').value } }).then(function (r) {
+      codeField.hidden = true;
+      $('login-password').value = '';
+      return enterApp(r, password);
     }).catch(function (err) {
-      S.token = '';
-      S.mode = null;
-      showLogin(friendlyError(err));
+      codeField.hidden = !err.needCode;
+      if (!err.needCode) $('login-password').value = '';
+      showLogin(err.needCode && firstAsk ? '' : friendlyError(err));
     }).then(function () {
+      $('login-code').value = '';
       btn.disabled = false;
       btn.textContent = 'เข้าสู่ระบบ';
     });
   }
 
-  function startDemo() {
-    S.mode = 'demo';
-    S.token = '';
-    S.user = null;
-    S.owner = 'local';
-    S.repo = 'webkca-demo';
-    S.branch = 'demo';
-    enterApp().catch(function () {
-      toast('โหลด site.json ไม่ได้ — เริ่มจากข้อมูลตั้งต้น', true);
-      setFile('site', {}, null);
-      render();
-    });
-  }
-
   function logout() {
-    if (dirtyKeys().length && !confirm('มีการแก้ไขที่ยังไม่ได้เผยแพร่ ต้องการออกจากระบบหรือไม่?')) return;
-    saveDraft();
-    clearInterval(S.deployTimer);
-    clearToken();
-    S.token = '';
-    S.mode = null;
-    S.user = null;
-    S.files = { site: null };
-    $('notice-area').replaceChildren();
-    setDeployChip('', '');
-    showLogin();
+    if (dirtyKeys().length && !confirm('มีการแก้ไขที่ยังไม่ได้เผยแพร่ ต้องการออกหรือไม่? (งานที่แก้ไว้จะถูกเก็บเป็นฉบับร่างในเครื่องนี้)')) return;
+    api('logout', { method: 'POST' }).then(function () { leaveApp(); }).catch(function (err) {
+      if (S.user) toast('ออกจากระบบไม่สำเร็จ: ' + friendlyError(err), true);
+    });
   }
 
   function boot() {
     $('login-form').addEventListener('submit', onLoginSubmit);
-    $('login-demo').addEventListener('click', startDemo);
     $('logout-btn').addEventListener('click', logout);
+    $('setup-logout').addEventListener('click', logout);
     $('publish-btn').addEventListener('click', onPublishClick);
     $('discard-btn').addEventListener('click', discardChanges);
     $('reload-btn').addEventListener('click', reloadAll);
@@ -1615,27 +1683,18 @@
     });
     window.addEventListener('hashchange', function () {
       var v = location.hash.replace('#', '');
-      if (VIEWS[v] && v !== S.view && S.mode) { S.view = v; render(); }
+      if (S.user && canView(v) && v !== S.view) { S.view = v; render(); }
     });
     document.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && S.mode) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && S.user && S.role !== 'viewer') {
         e.preventDefault();
         if (dirtyKeys().length) onPublishClick();
       }
     });
 
-    var token = readToken();
-    var cfg = readConfig();
-    if (token && cfg.owner && cfg.repo) {
-      $('view').replaceChildren();
-      connect(token, cfg.owner + '/' + cfg.repo, cfg.branch).then(enterApp).catch(function (err) {
-        clearToken();
-        S.mode = null;
-        showLogin(friendlyError(err));
-      });
-    } else {
-      showLogin();
-    }
+    api('session').then(function (r) {
+      return r.user ? enterApp(r) : showLogin();
+    }).catch(function (err) { showLogin(friendlyError(err)); });
   }
 
   boot();

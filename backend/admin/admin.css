@@ -54,34 +54,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .row--between { justify-content: space-between; }
 
-/* ---------- Logo Crest ---------- */
+/* ---------- Logo (official KCA mark with gold frame, same as the public site) ---------- */
 .logo-crest {
-  display: inline-flex;
-  flex-direction: column;
-  width: 56px;
-  border-radius: 7px;
-  overflow: hidden;
-  border: 1.5px solid var(--navy-900);
+  display: block;
+  width: 60px;
+  height: 44px;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
 }
-.crest-top {
-  background: #FFFFFF;
-  color: var(--navy-900);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-align: center;
-  line-height: 1.5;
+.login-brand > div,
+.sidebar-brand > div {
+  padding-left: 12px;
+  border-left: 1px solid rgba(22, 35, 63, .18);
 }
-.crest-sub {
-  background: var(--gold);
-  color: var(--navy-950);
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-align: center;
-  line-height: 1.45;
+.sidebar-brand > div {
+  border-left-color: rgba(255, 255, 255, .16);
 }
 
 /* ---------- Buttons ---------- */
@@ -189,6 +175,8 @@ input.is-invalid, textarea.is-invalid { border-color: var(--red); background: #F
 .help { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13.5px; color: var(--ink-2); }
 .help ol { padding-left: 20px; margin: 10px 0 0; }
 .help li + li { margin-top: 6px; }
+.login-help { font-size: 13px; color: var(--ink-3); }
+.setup-title { font-size: 22px; }
 
 /* ---------- App shell ---------- */
 .app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
@@ -247,6 +235,21 @@ input.is-invalid, textarea.is-invalid { border-color: var(--red); background: #F
 .list .meta { font-size: 13px; color: var(--ink-3); }
 .list img.avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
 .empty { padding: 28px; text-align: center; color: var(--ink-3); border: 1px dashed var(--line-2); border-radius: var(--r); }
+
+/* ---------- Security & Staff ---------- */
+.secure-form { max-width: 380px; }
+.totp-qr { width: 220px; height: 220px; border: 1px solid var(--line); border-radius: var(--r); }
+.list > li.user-row { flex-wrap: wrap; }
+.user-panel { flex-basis: 100%; }
+.user-panel:empty { display: none; }
+.user-panel > * + * { margin-top: 10px; }
+.role-list { margin: 0; padding-left: 18px; }
+.role-list li + li { margin-top: 6px; }
+.access-card { border-color: #E6CF85; background: var(--gold-soft); }
+.access-card > * + * { margin-top: 10px; }
+.access-card dt { font-weight: 600; }
+.access-card dd { margin: 2px 0 10px; overflow-wrap: anywhere; }
+.access-card code { font-size: 16px; }
 
 /* ---------- Split Pane / Articles ---------- */
 .split { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }

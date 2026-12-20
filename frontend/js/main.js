@@ -42,7 +42,7 @@
     link.addEventListener('click', function () { setMobileDrawer(false); });
   });
 
-  var spyIds = ['home', 'about', 'services', 'quality', 'portfolio', 'reviews', 'faq', 'contact'];
+  var spyIds = ['home', 'about', 'services', 'portfolio', 'reviews', 'quality', 'insights', 'faq', 'contact'];
   if ('IntersectionObserver' in window) {
     var spyObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -88,48 +88,8 @@
   }
 
   /* ----------------------------------------------------------------------
-     3. Hero 2-Slide Slider
+     3. Hero is a single static block (no slider)
      ---------------------------------------------------------------------- */
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
-  var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
-  var heroPrev = document.getElementById('hero-prev');
-  var heroNext = document.getElementById('hero-next');
-  var heroBox = document.getElementById('hero-slider-box');
-  var activeSlide = 0;
-  var slideTimer = null;
-
-  function showSlide(index) {
-    if (!slides.length) return;
-    activeSlide = (index + slides.length) % slides.length;
-    slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === activeSlide); });
-    dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === activeSlide); });
-  }
-
-  if (heroPrev) heroPrev.addEventListener('click', function () { showSlide(activeSlide - 1); });
-  if (heroNext) heroNext.addEventListener('click', function () { showSlide(activeSlide + 1); });
-  dots.forEach(function (dot) {
-    dot.addEventListener('click', function () {
-      showSlide(parseInt(dot.getAttribute('data-slide-to'), 10) || 0);
-    });
-  });
-
-  function startAutoSlide() {
-    if (prefersReducedMotion || slideTimer) return;
-    slideTimer = setInterval(function () { showSlide(activeSlide + 1); }, 7000);
-  }
-
-  function stopAutoSlide() {
-    if (slideTimer) {
-      clearInterval(slideTimer);
-      slideTimer = null;
-    }
-  }
-
-  if (heroBox) {
-    heroBox.addEventListener('mouseenter', stopAutoSlide);
-    heroBox.addEventListener('mouseleave', startAutoSlide);
-  }
-  startAutoSlide();
 
   /* ----------------------------------------------------------------------
      4. Interactive Tabbed Services & Jump Links
@@ -616,25 +576,23 @@
      ---------------------------------------------------------------------- */
   var I18N_DICT = {
     th: {
-      brandSubtitle: 'สำนักงาน สอบบัญชี KCA',
+      brandSubtitle: 'บริษัท เค.ซี.เอ. ที่ปรึกษาบัญชีและการจัดการ จำกัด',
       navHome: 'หน้าแรก',
       navAbout: 'เกี่ยวกับ KCA',
       navServices: 'บริการสอบบัญชี',
       navSectors: 'กลุ่มธุรกิจ',
       navQuality: 'มาตรฐานคุณภาพ',
       navPortfolio: 'ผลงาน & รีวิว',
+      navInsights: 'บทความ',
       navFaq: 'คำถามที่พบบ่อย',
       navContact: 'ติดต่อเรา',
       navEstimator: 'ประเมินค่าสอบบัญชี',
       navCta: 'ประเมินค่าสอบบัญชี →',
       heroBadge: 'KCA AUDIT & ASSURANCE · จดทะเบียนนิติบุคคลตั้งแต่ พ.ศ. 2539',
       heroTitle1: 'สำนักงาน สอบบัญชี KCA',
-      heroSub1: 'บริษัท เค.ซี.เอ.ที่ปรึกษาบัญชีและการจัดการ จำกัด ให้บริการตรวจสอบงบการเงินตามมาตรฐานการสอบบัญชี (TSA) ภายใต้กฎหมายไทยที่สอดคล้องกับมาตรฐานสากล (ISA) ด้วยความเป็นอิสระ เที่ยงธรรม และจรรยาบรรณแห่งวิชาชีพ',
       heroCtaPrimary: 'ประเมินค่าธรรมเนียมสอบบัญชี →',
-      heroCtaSecondary: 'ขอบเขตบริการสอบบัญชี',
       heroTitle2: 'ความเชื่อมั่นทางการเงิน<br>ที่ตรวจสอบได้',
       heroSub2: 'ด้วยประสบการณ์ตั้งแต่ปี พ.ศ. 2539 สำนักงาน สอบบัญชี KCA ให้บริการตรวจสอบบัญชีและที่ปรึกษาระดับมาตรฐานวิชาชีพแก่บริษัทจำกัด ห้างหุ้นส่วนจำกัด องค์กรไม่แสวงหากำไร และนิติบุคคลทุกขนาด',
-      heroCtaQuality: 'มาตรฐานคุณภาพ TSQM →',
       heroCtaContact: 'ติดต่อทีมผู้สอบบัญชี',
       card1Title: 'บริการตรวจสอบบัญชี',
       card1Desc: 'ตรวจสอบและรับรองงบการเงินประจำปีโดยผู้สอบบัญชีรับอนุญาต (CPA) ตามมาตรฐาน TSA',
@@ -670,25 +628,23 @@
       floatTrigger: 'ติดต่อฝ่ายสอบบัญชี'
     },
     en: {
-      brandSubtitle: 'KCA Auditing & Advisory',
+      brandSubtitle: 'บริษัท เค.ซี.เอ. ที่ปรึกษาบัญชีและการจัดการ จำกัด',
       navHome: 'Home',
       navAbout: 'About KCA',
       navServices: 'Audit Services',
       navSectors: 'Sectors',
       navQuality: 'Quality Policy',
       navPortfolio: 'Work & Reviews',
+      navInsights: 'Insights',
       navFaq: 'FAQ',
       navContact: 'Contact',
       navEstimator: 'Fee Estimator',
       navCta: 'Audit Fee Estimator →',
       heroBadge: 'KCA AUDIT & ASSURANCE · INCORPORATED SINCE 1996',
       heroTitle1: 'KCA Audit Office',
-      heroSub1: 'KCA Accounting and Management Consultants Co., Ltd. delivers statutory financial statement audits under Thai Standards on Auditing (TSA), aligned with International Standards on Auditing (ISA), with strict independence and professional ethics.',
       heroCtaPrimary: 'Estimate Audit Fee →',
-      heroCtaSecondary: 'Explore Audit Services',
       heroTitle2: 'Assurance Built on Independent Integrity',
       heroSub2: 'Operating since 1996, KCA Audit Office provides independent audit and advisory services to limited companies, partnerships, foundations, and diverse Thai enterprises under strict professional standards.',
-      heroCtaQuality: 'TSQM Quality Framework →',
       heroCtaContact: 'Contact Audit Team',
       card1Title: 'Statutory Audit Service',
       card1Desc: 'Annual statutory financial statement audits certified by CPAs under TSA standards.',
