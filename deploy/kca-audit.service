@@ -1,0 +1,56 @@
+# /etc/systemd/system/kca-audit.service — เปลี่ยน example.com เป็นโดเมนจริง
+[Unit]
+Description=KCA Audit Office website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kcaweb
+WorkingDirectory=/opt/kca-audit
+# --permission: โปรแกรมอ่านได้เฉพาะโฟลเดอร์เว็บ เขียนได้เฉพาะ storage สั่งโปรแกรมอื่น (shell) ไม่ได้
+# ถ้าตั้ง STORAGE_DIR ไปที่อื่น ต้องเปลี่ยน --allow-fs-write (และเพิ่ม --allow-fs-read) เป็นโฟลเดอร์นั้นด้วย รวมถึง ReadWritePaths ด้านล่าง
+ExecStart=/usr/bin/node --permission --allow-fs-read=/opt/kca-audit --allow-fs-write=/opt/kca-audit/storage backend/server.mjs
+Environment=SITE_URL=https://example.com
+Environment=HOST=127.0.0.1
+Environment=PORT=8090
+# หลังบ้านแยกพอร์ต เปิดเฉพาะ 127.0.0.1 เสมอ หน้าเว็บสาธารณะเปิดหลังบ้านไม่ได้
+Environment=ADMIN_PORT=8091
+Environment=TZ=Asia/Bangkok
+# ค่าตั้งค่าเพิ่มเติมใส่ในไฟล์ด้านล่าง (ไม่ใส่ในไฟล์นี้): chown root:root /etc/kca-audit.env && chmod 600 /etc/kca-audit.env
+EnvironmentFile=-/etc/kca-audit.env
+Restart=always
+RestartSec=3
+
+# ให้โปรแกรมเขียนได้เฉพาะโฟลเดอร์ข้อมูล
+ProtectSystem=strict
+ReadWritePaths=/opt/kca-audit/storage
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+# ไฟล์ที่โปรแกรมสร้าง (ข้อมูลเว็บและบัญชีผู้ดูแล) อ่านได้เฉพาะผู้ใช้ kcaweb
+UMask=0077
+# ถ้ามีช่องโหว่ในโปรแกรม ผู้โจมตีก็ทำอะไรกับระบบได้น้อยที่สุด
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=true
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RemoveIPC=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+# ไม่ใส่ MemoryDenyWriteExecute เพราะ Node.js (V8) ต้องใช้ JIT
+
+[Install]
+WantedBy=multi-user.target

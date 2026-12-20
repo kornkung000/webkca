@@ -1,0 +1,45 @@
+# /etc/caddy/Caddyfile — เปลี่ยน example.com เป็นโดเมนจริงทั้งสองจุด
+# Caddy ขอและต่ออายุใบรับรอง HTTPS ให้เองอัตโนมัติ
+
+example.com {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		# ไม่บอกผู้โจมตีว่าใช้โปรแกรมอะไร
+		-Server
+	}
+	# ไม่รับข้อมูลใหญ่ตั้งแต่ด่านแรก (ข้อมูลเว็บที่ใหญ่ที่สุดที่หลังบ้านส่งคือ 2 MB)
+	request_body {
+		max_size 3MB
+	}
+	# Caddy ทิ้ง X-Forwarded-For ที่ผู้ใช้ส่งมาเองอยู่แล้ว เซิร์ฟเวอร์จึงนับจำนวนครั้งต่อ IP จริงได้
+	# ห้ามเพิ่ม trusted_proxies ถ้าไม่ได้มี proxy อื่นอยู่หน้า Caddy จริง ๆ
+	reverse_proxy 127.0.0.1:8090
+}
+
+www.example.com {
+	header -Server
+	redir https://example.com{uri} permanent
+}
+
+# หน้าเว็บด้านบนส่งต่อไปที่พอร์ต 8090 เท่านั้น จึงเปิดหลังบ้าน (พอร์ต 8091) ไม่ได้เลย
+#
+# ถ้าพนักงานต้องเข้าหลังบ้านจากคอมของตัวเอง ให้เปิดบล็อกนี้ (ลบ # ออก) และตั้งชื่อโดเมนย่อยที่เดาไม่ได้
+# แล้วเพิ่ม DNS ของชื่อนั้นชี้มาที่เซิร์ฟเวอร์นี้ ถ้าไม่เปิด เจ้าของเข้าได้ทาง SSH tunnel เท่านั้น (ดู deploy/README.md)
+#
+# ถ้าสำนักงานมี IP อินเทอร์เน็ตคงที่ ให้เปิดบรรทัด @outside / respond ด้วย เพื่อให้เข้าได้เฉพาะจากสำนักงาน
+# (ดู IP ได้ที่ https://ifconfig.me จากคอมในสำนักงาน)
+#
+# admin-xxxxxx.example.com {
+# 	header {
+# 		Strict-Transport-Security "max-age=31536000"
+# 		X-Robots-Tag "noindex, nofollow, noarchive"
+# 		-Server
+# 	}
+# 	request_body {
+# 		max_size 3MB
+# 	}
+# 	# @outside not remote_ip 203.0.113.10
+# 	# respond @outside 404
+# 	reverse_proxy 127.0.0.1:8091
+# }

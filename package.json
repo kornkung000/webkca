@@ -1,0 +1,13 @@
+{
+  "name": "kca-audit-office",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KCA Audit Office website and self-hosted admin (Node.js only, no dependencies)",
+  "main": "app.cjs",
+  "scripts": {
+    "start": "node app.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

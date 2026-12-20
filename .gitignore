@@ -3,3 +3,10 @@ Thumbs.db
 desktop.ini
 *.log
 .vscode/
+node_modules/
+
+# ข้อมูลจริงของเว็บ: ข้อมูลที่แก้ ประวัติการแก้ไข และบัญชีผู้ดูแล
+storage/
+
+# ค่าตั้งค่าลับ (ห้ามขึ้น git)
+.env
